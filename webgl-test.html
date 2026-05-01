@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>WebGL Test v2</title></head>
+<body style="background:#111;color:#fff;font-size:20px;padding:40px">
+<div id="r1">Test 1: Default webgl...</div>
+<div id="r2">Test 2: webgl with failIfMajorPerformanceCaveat:false...</div>
+<div id="r3">Test 3: experimental-webgl...</div>
+<div id="r4">Test 4: webgl2...</div>
+<canvas id="c" width="400" height="300" style="border:1px solid #555;margin-top:20px"></canvas>
+<script>
+var c = document.getElementById('c');
+// Test 1
+var gl1 = c.getContext('webgl');
+document.getElementById('r1').innerHTML = gl1 ?
+    '<span style="color:#0f0">OK</span> Renderer: ' + gl1.getParameter(gl1.RENDERER) :
+    '<span style="color:#f00">FAILED</span>';
+
+// Test 2 - try with failIfMajorPerformanceCaveat
+var c2 = document.createElement('canvas');
+var gl2 = c2.getContext('webgl', { failIfMajorPerformanceCaveat: false });
+document.getElementById('r2').innerHTML = gl2 ?
+    '<span style="color:#0f0">OK</span> Renderer: ' + gl2.getParameter(gl2.RENDERER) :
+    '<span style="color:#f00">FAILED</span>';
+
+// Test 3
+var c3 = document.createElement('canvas');
+var gl3 = c3.getContext('experimental-webgl');
+document.getElementById('r3').innerHTML = gl3 ?
+    '<span style="color:#0f0">OK</span> Renderer: ' + gl3.getParameter(gl3.RENDERER) :
+    '<span style="color:#f00">FAILED</span>';
+
+// Test 4
+var c4 = document.createElement('canvas');
+var gl4 = c4.getContext('webgl2');
+document.getElementById('r4').innerHTML = gl4 ?
+    '<span style="color:#0f0">OK</span> Renderer: ' + gl4.getParameter(gl4.RENDERER) :
+    '<span style="color:#f00">FAILED</span>';
+
+// If any worked, draw on canvas
+var gl = gl2 || gl1 || gl3 || gl4;
+if (gl) {
+    gl.clearColor(0.1, 0.5, 0.2, 1.0);
+    gl.clear(gl.COLOR_BUFFER_BIT);
+}
+</script>
+</body></html>

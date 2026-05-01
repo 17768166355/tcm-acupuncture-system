@@ -1,0 +1,14 @@
+# 大文件排除
+images/
+.uploads/
+*.zip
+
+# 临时文件
+*.pyc
+__pycache__/
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/

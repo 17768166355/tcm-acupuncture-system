@@ -1,0 +1,2484 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>倪海厦中医辨证问诊针灸系统</title>
+
+    <!-- Three.js r128 (全局脚本，兼容性最好) -->
+    <script src="https://unpkg.com/three@0.128.0/build/three.min.js"></script>
+    <script src="https://unpkg.com/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <script src="https://unpkg.com/three@0.128.0/examples/js/loaders/OBJLoader.js"></script>
+    <!-- D3.js -->
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+/* ============================================================
+   CSS Custom Properties - Dark Theme (Default)
+   ============================================================ */
+:root,
+[data-theme="dark"] {
+    --bg-primary: #0a0a0f;
+    --bg-secondary: #12121a;
+    --bg-tertiary: #1a1a28;
+    --bg-panel: #14141e;
+    --bg-card: #1e1e2e;
+    --bg-hover: #252538;
+    --bg-input: #1a1a28;
+    --bg-modal-overlay: rgba(0,0,0,0.75);
+    --text-primary: #e8e6e3;
+    --text-secondary: #a0a0b0;
+    --text-tertiary: #6a6a7a;
+    --text-muted: #4a4a5a;
+    --accent-gold: #c9a96e;
+    --accent-gold-light: #dfc088;
+    --accent-gold-dark: #a08040;
+    --accent-gold-glow: rgba(201,169,110,0.3);
+    --accent-gold-subtle: rgba(201,169,110,0.1);
+    --accent-red: #c75050;
+    --accent-red-light: #e06060;
+    --accent-green: #50b070;
+    --accent-green-light: #60d080;
+    --accent-blue: #5080c0;
+    --accent-blue-light: #60a0e0;
+    --accent-purple: #9060c0;
+    --accent-purple-light: #b080e0;
+    --accent-orange: #d08040;
+    --accent-orange-light: #e09858;
+    --accent-cyan: #40b0b0;
+    --accent-cyan-light: #50d0d0;
+    --border-primary: #2a2a3a;
+    --border-secondary: #222233;
+    --border-accent: rgba(201,169,110,0.3);
+    --border-focus: #c9a96e;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.4);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.5);
+    --shadow-lg: 0 8px 32px rgba(0,0,0,0.6);
+    --shadow-gold: 0 0 20px rgba(201,169,110,0.15);
+    --scrollbar-track: #12121a;
+    --scrollbar-thumb: #2a2a3a;
+    --scrollbar-thumb-hover: #3a3a4a;
+    --transition-fast: 0.15s ease;
+    --transition-normal: 0.3s ease;
+    --transition-slow: 0.5s ease;
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-xl: 16px;
+    --font-serif: 'Noto Serif SC','SimSun',serif;
+    --font-sans: 'Noto Sans SC','Microsoft YaHei',sans-serif;
+    --nav-height: 56px;
+    --footer-height: 36px;
+    --node-symptom: #c75050;
+    --node-syndrome: #c9a96e;
+    --node-formula: #50b070;
+    --node-herb: #5080c0;
+    --node-acupoint: #9060c0;
+    --node-meridian: #d08040;
+    --node-organ: #40b0b0;
+}
+
+/* ============================================================
+   CSS Custom Properties - Light Theme
+   ============================================================ */
+[data-theme="light"] {
+    --bg-primary: #f5f0e8;
+    --bg-secondary: #ebe6dc;
+    --bg-tertiary: #ddd9d0;
+    --bg-panel: #f0ede6;
+    --bg-card: #ffffff;
+    --bg-hover: #e5e2da;
+    --bg-input: #ffffff;
+    --bg-modal-overlay: rgba(0,0,0,0.45);
+    --text-primary: #2a2520;
+    --text-secondary: #5a5550;
+    --text-tertiary: #8a8580;
+    --text-muted: #aaa5a0;
+    --accent-gold: #8b6914;
+    --accent-gold-light: #a07840;
+    --accent-gold-dark: #6a5020;
+    --accent-gold-glow: rgba(139,105,20,0.2);
+    --accent-gold-subtle: rgba(139,105,20,0.08);
+    --accent-red: #b04040;
+    --accent-red-light: #c05050;
+    --accent-green: #408a50;
+    --accent-green-light: #50a060;
+    --accent-blue: #4060a0;
+    --accent-blue-light: #5070b0;
+    --accent-purple: #7040a0;
+    --accent-purple-light: #8050b0;
+    --accent-orange: #b06030;
+    --accent-orange-light: #c07040;
+    --accent-cyan: #308888;
+    --accent-cyan-light: #40a0a0;
+    --border-primary: #d0ccc5;
+    --border-secondary: #c5c0b8;
+    --border-accent: rgba(139,105,20,0.3);
+    --border-focus: #8b6914;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.1);
+    --shadow-lg: 0 8px 32px rgba(0,0,0,0.12);
+    --shadow-gold: 0 0 20px rgba(139,105,20,0.1);
+    --scrollbar-track: #ebe6dc;
+    --scrollbar-thumb: #c5c0b8;
+    --scrollbar-thumb-hover: #b0aba2;
+    --node-symptom: #d06060;
+    --node-syndrome: #9a7a40;
+    --node-formula: #509060;
+    --node-herb: #5070a0;
+    --node-acupoint: #7050a0;
+    --node-meridian: #b07030;
+    --node-organ: #309090;
+}
+
+/* ============================================================
+   Reset & Base
+   ============================================================ */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{font-size:14px;min-width:1024px}
+body{
+    font-family:var(--font-sans);
+    background:var(--bg-primary);
+    background-image:
+        radial-gradient(ellipse at 20% 50%, var(--accent-gold-subtle) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 20%, rgba(80,128,192,0.03) 0%, transparent 50%);
+    background-attachment:fixed;
+    color:var(--text-primary);
+    line-height:1.6;
+    overflow:hidden;
+    height:100vh;
+    transition:background var(--transition-normal),color var(--transition-normal);
+}
+
+/* ============================================================
+   Global Selection & Focus
+   ============================================================ */
+::selection{background:var(--accent-gold);color:var(--bg-primary)}
+:focus-visible{outline:2px solid var(--accent-gold);outline-offset:2px;border-radius:var(--radius-sm)}
+
+/* ============================================================
+   Scrollbar
+   ============================================================ */
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:var(--scrollbar-track)}
+::-webkit-scrollbar-thumb{background:var(--scrollbar-thumb);border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:var(--scrollbar-thumb-hover)}
+*{scrollbar-width:thin;scrollbar-color:var(--scrollbar-thumb) var(--scrollbar-track)}
+
+/* ============================================================
+   Top Navigation
+   ============================================================ */
+.navbar{
+    height:var(--nav-height);
+    background:var(--bg-secondary);
+    border-bottom:1px solid var(--border-primary);
+    display:flex;
+    align-items:center;
+    padding:0 16px;
+    gap:16px;
+    z-index:100;
+    position:relative;
+    box-shadow:var(--shadow-sm);
+    transition:background var(--transition-normal),border-color var(--transition-normal);
+}
+.navbar::after{
+    content:'';position:absolute;bottom:-1px;left:0;right:0;
+    height:1px;
+    background:linear-gradient(90deg,transparent 5%,var(--accent-gold) 50%,transparent 95%);
+    opacity:0.5;
+    pointer-events:none;
+}
+.navbar-logo{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.navbar-logo .logo-icon{
+    width:32px;height:32px;
+    background:linear-gradient(135deg,var(--accent-gold),var(--accent-gold-dark));
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--font-serif);font-size:16px;font-weight:900;
+    color:var(--bg-primary);
+    transition:background var(--transition-normal),transform var(--transition-normal);
+}
+.navbar-logo:hover .logo-icon{transform:rotate(15deg) scale(1.05)}
+.navbar-logo .logo-text{
+    font-family:var(--font-serif);font-size:16px;font-weight:700;
+    color:var(--accent-gold);white-space:nowrap;letter-spacing:1px;
+    transition:color var(--transition-normal);
+}
+.navbar-search{flex:1;max-width:480px;position:relative}
+.navbar-search .search-icon{
+    position:absolute;left:12px;top:50%;transform:translateY(-50%);
+    color:var(--text-tertiary);font-size:14px;pointer-events:none;
+}
+.navbar-search input{
+    width:100%;height:34px;padding:0 12px 0 36px;
+    background:var(--bg-input);border:1px solid var(--border-primary);
+    border-radius:var(--radius-lg);color:var(--text-primary);
+    font-size:13px;font-family:var(--font-sans);outline:none;
+    transition:border-color var(--transition-fast),box-shadow var(--transition-fast),
+               background var(--transition-normal),color var(--transition-normal);
+}
+.navbar-search input::placeholder{color:var(--text-muted)}
+.navbar-search input:focus{border-color:var(--border-focus);box-shadow:0 0 0 3px var(--accent-gold-glow),0 2px 8px rgba(0,0,0,0.2)}
+.navbar-search .search-results{
+    position:absolute;top:100%;left:0;right:0;
+    background:var(--bg-card);border:1px solid var(--border-primary);
+    border-radius:var(--radius-md);margin-top:4px;
+    max-height:400px;overflow-y:auto;display:none;
+    box-shadow:var(--shadow-lg);z-index:200;
+    transition:background var(--transition-normal);
+}
+.navbar-search .search-results.active{display:block}
+.search-result-item{
+    padding:8px 14px;cursor:pointer;display:flex;align-items:center;gap:10px;
+    transition:background var(--transition-fast);border-bottom:1px solid var(--border-secondary);
+}
+.search-result-item:last-child{border-bottom:none}
+.search-result-item:hover{background:var(--bg-hover)}
+.search-result-item .result-type{font-size:10px;padding:2px 6px;border-radius:var(--radius-sm);font-weight:500;flex-shrink:0}
+.search-result-item .result-name{font-size:13px;color:var(--text-primary)}
+.search-result-item .result-desc{font-size:11px;color:var(--text-tertiary);margin-left:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:200px}
+.navbar-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.nav-btn{
+    height:34px;padding:0 14px;
+    background:var(--bg-tertiary);border:1px solid var(--border-primary);
+    border-radius:var(--radius-md);color:var(--text-secondary);
+    font-size:13px;font-family:var(--font-sans);cursor:pointer;
+    display:flex;align-items:center;gap:6px;
+    transition:all var(--transition-fast);white-space:nowrap;
+    position:relative;overflow:hidden;
+}
+.nav-btn::before{
+    content:'';position:absolute;inset:0;
+    background:linear-gradient(135deg,var(--accent-gold-subtle),transparent);
+    opacity:0;transition:opacity var(--transition-fast);
+}
+.nav-btn:hover{background:var(--bg-hover);color:var(--text-primary);border-color:var(--border-accent);transform:translateY(-1px);box-shadow:var(--shadow-sm)}
+.nav-btn:hover::before{opacity:1}
+.nav-btn:active{transform:translateY(0);box-shadow:none}
+.nav-btn.active{background:var(--accent-gold-subtle);color:var(--accent-gold);border-color:var(--accent-gold);box-shadow:0 0 0 1px var(--accent-gold-glow)}
+.theme-toggle-btn{width:34px;padding:0;justify-content:center;font-size:16px}
+
+/* ============================================================
+   Main Layout - Three Column
+   ============================================================ */
+.main-container{
+    display:flex;
+    height:calc(100vh - var(--nav-height) - var(--footer-height));
+    overflow:hidden;
+}
+.panel{overflow-y:auto;overflow-x:hidden;background:var(--bg-panel);transition:background var(--transition-normal)}
+.panel-left{width:30%;min-width:280px;max-width:50%;border-right:1px solid var(--border-secondary);box-shadow:inset 1px 0 0 var(--border-secondary)}
+.panel-center{width:40%;min-width:320px;flex:1;background:var(--bg-primary);display:flex;flex-direction:column;overflow:hidden;position:relative}
+.panel-right{width:30%;min-width:280px;max-width:50%;border-left:1px solid var(--border-secondary);box-shadow:inset -1px 0 0 var(--border-secondary)}
+
+/* ============================================================
+   Resize Handles
+   ============================================================ */
+.resize-handle{
+    width:6px;cursor:col-resize;background:transparent;
+    position:relative;flex-shrink:0;z-index:10;
+    transition:background var(--transition-fast);
+}
+.resize-handle::after{
+    content:'';position:absolute;top:50%;left:50%;
+    transform:translate(-50%,-50%);width:2px;height:40px;
+    background:var(--border-primary);border-radius:1px;
+    transition:background var(--transition-fast),height var(--transition-fast);
+}
+.resize-handle:hover{background:var(--accent-gold-subtle)}
+.resize-handle:hover::after{background:var(--accent-gold);height:60px}
+.resize-handle.active{background:var(--accent-gold-glow)}
+.resize-handle.active::after{background:var(--accent-gold);height:80px}
+
+/* ============================================================
+   Panel Sections
+   ============================================================ */
+.panel-section{border-bottom:1px solid var(--border-secondary)}
+.panel-header{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:12px 16px;background:var(--bg-secondary);
+    border-bottom:1px solid var(--border-secondary);
+    cursor:pointer;user-select:none;
+    transition:background var(--transition-fast);
+    position:relative;
+}
+.panel-header::before{
+    content:'';position:absolute;left:0;top:0;bottom:0;
+    width:3px;background:var(--accent-gold);border-radius:0 2px 2px 0;
+    opacity:0;transition:opacity var(--transition-fast);
+}
+.panel-header:hover{background:var(--bg-tertiary)}
+.panel-header:hover::before{opacity:1}
+.panel-header h3{
+    font-family:var(--font-serif);font-size:14px;font-weight:600;
+    color:var(--accent-gold);display:flex;align-items:center;gap:8px;
+    padding-left:10px;
+    border-left:2px solid var(--accent-gold-subtle);
+}
+.panel-header .collapse-icon{font-size:10px;color:var(--text-tertiary);transition:transform var(--transition-fast)}
+.panel-header.collapsed .collapse-icon{transform:rotate(-90deg)}
+.panel-body{
+    padding:12px 16px;overflow:hidden;
+    transition:max-height var(--transition-normal),padding var(--transition-normal);
+}
+.panel-body.collapsed{max-height:0 !important;padding:0 16px}
+
+/* ============================================================
+   Tab System (Center Panel)
+   ============================================================ */
+.tab-bar{
+    display:flex;background:var(--bg-secondary);
+    border-bottom:1px solid var(--border-primary);padding:0 8px;
+    transition:background var(--transition-normal);z-index:10;position:relative;
+    overflow-x:auto;overflow-y:hidden;
+    scrollbar-width:none;-ms-overflow-style:none;
+    -webkit-overflow-scrolling:touch;
+}
+.tab-bar::-webkit-scrollbar{display:none}
+.tab-item{
+    padding:8px 12px;font-size:12px;font-weight:500;
+    color:var(--text-tertiary);cursor:pointer;
+    border-bottom:2px solid transparent;
+    transition:all var(--transition-fast);user-select:none;
+    position:relative;white-space:nowrap;
+}
+.tab-item .tab-icon{
+    font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif;
+    margin-right:4px;
+}
+.tab-item::after{
+    content:'';position:absolute;bottom:-1px;left:50%;right:50%;
+    height:2px;background:var(--accent-gold);
+    transition:left var(--transition-normal),right var(--transition-normal);
+    border-radius:1px 1px 0 0;
+}
+.tab-item:hover{color:var(--text-secondary);background:var(--accent-gold-subtle)}
+.tab-item:hover::after{left:20%;right:20%}
+.tab-item.active{color:var(--accent-gold);border-bottom-color:transparent;background:rgba(201,169,110,0.06)}
+.tab-item.active::after{left:10%;right:10%}
+.tab-content{display:none;position:absolute;inset:0;overflow:hidden}
+.tab-content.active{display:block}
+.tab-body{flex:1;position:relative;overflow:hidden;min-height:0}
+/* #tabBenCao overflow handled by .tab-content */
+
+/* ============================================================
+   3D Model Container
+   ============================================================ */
+.model-container{width:100%;height:100%;position:relative;background:var(--bg-primary)}
+.model-container canvas{display:block}
+.model-toolbar{
+    position:absolute;bottom:16px;left:50%;transform:translateX(-50%);
+    display:flex;gap:6px;padding:6px 10px;
+    background:var(--bg-card);border:1px solid var(--border-primary);
+    border-radius:var(--radius-lg);box-shadow:var(--shadow-lg);z-index:10;
+}
+.model-toolbar button{
+    width:32px;height:32px;background:var(--bg-tertiary);
+    border:1px solid var(--border-primary);border-radius:var(--radius-sm);
+    color:var(--text-secondary);font-size:14px;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+    transition:all var(--transition-fast);
+}
+.model-toolbar button:hover{background:var(--bg-hover);color:var(--accent-gold);border-color:var(--accent-gold)}
+.model-toolbar button.active{background:var(--accent-gold-subtle);color:var(--accent-gold);border-color:var(--accent-gold)}
+.model-loading{
+    position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+    text-align:center;color:var(--text-tertiary);
+}
+.model-loading .spinner{
+    width:40px;height:40px;border:3px solid var(--border-primary);
+    border-top-color:var(--accent-gold);border-radius:50%;
+    animation:spin 1s linear infinite;margin:0 auto 12px;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.model-info-overlay{
+    position:absolute;top:12px;left:12px;padding:8px 12px;
+    background:var(--bg-card);border:1px solid var(--border-primary);
+    border-radius:var(--radius-md);box-shadow:var(--shadow-md);
+    z-index:10;font-size:12px;color:var(--text-secondary);
+    max-width:220px;display:none;
+}
+.model-info-overlay.visible{display:block}
+.model-info-overlay .info-title{font-weight:600;color:var(--accent-gold);margin-bottom:4px}
+.model-info-overlay .info-detail{color:var(--text-tertiary);font-size:11px;line-height:1.5}
+.meridian-filter{
+    position:absolute;top:12px;right:12px;display:flex;flex-wrap:wrap;
+    gap:4px;max-width:300px;justify-content:flex-end;z-index:10;
+}
+.meridian-tag{
+    padding:3px 8px;font-size:11px;border-radius:var(--radius-sm);
+    cursor:pointer;border:1px solid var(--border-primary);
+    background:var(--bg-card);color:var(--text-secondary);
+    transition:all var(--transition-fast);white-space:nowrap;
+}
+.meridian-tag:hover{border-color:var(--accent-gold);color:var(--accent-gold)}
+.meridian-tag.active{background:var(--accent-gold-subtle);border-color:var(--accent-gold);color:var(--accent-gold)}
+
+/* ============================================================
+   Knowledge Graph Container
+   ============================================================ */
+.graph-container{width:100%;height:100%;position:relative;background:var(--bg-primary)}
+.graph-container svg{width:100%;height:100%}
+.graph-node{cursor:pointer;transition:opacity var(--transition-fast)}
+.graph-node circle{stroke-width:2px;transition:r var(--transition-fast),stroke-width var(--transition-fast)}
+.graph-node:hover circle{stroke-width:3px;filter:brightness(1.2)}
+.graph-node text{fill:var(--text-primary);font-size:11px;font-family:var(--font-sans);pointer-events:none;text-anchor:middle;dominant-baseline:middle}
+.graph-link{stroke:var(--border-primary);stroke-opacity:0.4;stroke-width:1px}
+.graph-link.highlighted{stroke:var(--accent-gold);stroke-opacity:0.8;stroke-width:2px}
+.node-symptom circle{fill:var(--node-symptom);stroke:var(--node-symptom)}
+.node-syndrome circle{fill:var(--node-syndrome);stroke:var(--node-syndrome)}
+.node-formula circle{fill:var(--node-formula);stroke:var(--node-formula)}
+.node-herb circle{fill:var(--node-herb);stroke:var(--node-herb)}
+.node-acupoint circle{fill:var(--node-acupoint);stroke:var(--node-acupoint)}
+.node-meridian circle{fill:var(--node-meridian);stroke:var(--node-meridian)}
+.node-organ circle{fill:var(--node-organ);stroke:var(--node-organ)}
+.graph-legend{
+    position:absolute;bottom:16px;left:16px;padding:10px 14px;
+    background:var(--bg-card);border:1px solid var(--border-primary);
+    border-radius:var(--radius-md);box-shadow:var(--shadow-md);z-index:10;font-size:11px;
+}
+.graph-legend-item{display:flex;align-items:center;gap:8px;margin-bottom:4px;color:var(--text-secondary)}
+.graph-legend-item:last-child{margin-bottom:0}
+.graph-legend-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.graph-controls{position:absolute;top:12px;right:12px;display:flex;gap:4px;z-index:10}
+.graph-controls button{
+    padding:4px 10px;background:var(--bg-card);border:1px solid var(--border-primary);
+    border-radius:var(--radius-sm);color:var(--text-secondary);font-size:12px;
+    cursor:pointer;transition:all var(--transition-fast);
+}
+.graph-controls button:hover{background:var(--bg-hover);color:var(--accent-gold);border-color:var(--accent-gold)}
+
+/* ============================================================
+   Form Controls
+   ============================================================ */
+.form-group{margin-bottom:12px}
+.form-label{display:block;font-size:12px;font-weight:500;color:var(--text-secondary);margin-bottom:6px}
+.form-input,.form-select,.form-textarea{
+    width:100%;padding:8px 12px;background:var(--bg-input);
+    border:1px solid var(--border-primary);border-radius:var(--radius-md);
+    color:var(--text-primary);font-size:13px;font-family:var(--font-sans);outline:none;
+    transition:border-color var(--transition-fast),box-shadow var(--transition-fast),
+               background var(--transition-normal),color var(--transition-normal);
+}
+.form-input:focus,.form-select:focus,.form-textarea:focus{border-color:var(--border-focus);box-shadow:0 0 0 3px var(--accent-gold-glow)}
+.form-input::placeholder,.form-textarea::placeholder{color:var(--text-muted)}
+.form-select{
+    cursor:pointer;appearance:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236a6a7a' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 10px center;padding-right:30px;
+}
+.form-textarea{resize:vertical;min-height:60px}
+
+/* ============================================================
+   Checkbox & Radio
+   ============================================================ */
+.checkbox-group{display:flex;flex-wrap:wrap;gap:6px}
+.checkbox-item{
+    display:flex;align-items:center;gap:6px;padding:4px 10px;
+    background:var(--bg-tertiary);border:1px solid var(--border-primary);
+    border-radius:var(--radius-sm);cursor:pointer;font-size:12px;
+    color:var(--text-secondary);transition:all var(--transition-fast);user-select:none;
+}
+.checkbox-item:hover{background:var(--bg-hover);border-color:var(--border-accent)}
+.checkbox-item.checked{background:var(--accent-gold-subtle);border-color:var(--accent-gold);color:var(--accent-gold)}
+.checkbox-item input[type="checkbox"]{display:none}
+.checkbox-item .check-icon{
+    width:14px;height:14px;border:1.5px solid var(--border-primary);
+    border-radius:3px;display:flex;align-items:center;justify-content:center;
+    font-size:10px;transition:all var(--transition-fast);flex-shrink:0;
+}
+.checkbox-item.checked .check-icon{background:var(--accent-gold);border-color:var(--accent-gold);color:var(--bg-primary)}
+
+.radio-group{display:flex;flex-wrap:wrap;gap:6px}
+.radio-item{
+    display:flex;align-items:center;gap:6px;padding:4px 10px;
+    background:var(--bg-tertiary);border:1px solid var(--border-primary);
+    border-radius:var(--radius-sm);cursor:pointer;font-size:12px;
+    color:var(--text-secondary);transition:all var(--transition-fast);user-select:none;
+}
+.radio-item:hover{background:var(--bg-hover)}
+.radio-item.selected{background:var(--accent-gold-subtle);border-color:var(--accent-gold);color:var(--accent-gold)}
+.radio-item input[type="radio"]{display:none}
+.radio-item .radio-dot{
+    width:14px;height:14px;border:1.5px solid var(--border-primary);
+    border-radius:50%;display:flex;align-items:center;justify-content:center;
+    transition:all var(--transition-fast);flex-shrink:0;
+}
+.radio-item.selected .radio-dot{border-color:var(--accent-gold)}
+.radio-item.selected .radio-dot::after{content:'';width:6px;height:6px;background:var(--accent-gold);border-radius:50%}
+
+/* ============================================================
+   Inquiry Form Sections
+   ============================================================ */
+.inquiry-section{margin-bottom:16px}
+.inquiry-section-title{
+    font-family:var(--font-serif);font-size:13px;font-weight:600;
+    color:var(--accent-gold);padding:8px 0;
+    border-bottom:1px solid var(--border-secondary);margin-bottom:10px;
+    display:flex;align-items:center;gap:8px;
+}
+.inquiry-section-title .q-number{
+    width:20px;height:20px;background:var(--accent-gold);color:var(--bg-primary);
+    border-radius:50%;display:flex;align-items:center;justify-content:center;
+    font-size:11px;font-weight:700;
+}
+
+/* ============================================================
+   Diagnosis Result Cards
+   ============================================================ */
+.syndrome-card{
+    background:var(--bg-card);border:1px solid var(--border-primary);
+    border-left:3px solid var(--accent-gold);
+    border-radius:var(--radius-md);padding:14px;margin-bottom:10px;
+    transition:all var(--transition-fast);cursor:pointer;
+}
+.syndrome-card:hover{border-color:var(--accent-gold);border-left-color:var(--accent-gold-light);box-shadow:var(--shadow-gold),var(--shadow-md);transform:translateX(2px)}
+.syndrome-card.selected{border-color:var(--accent-gold);background:var(--accent-gold-subtle)}
+.syndrome-card .card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.syndrome-card .card-title{font-family:var(--font-serif);font-size:14px;font-weight:600;color:var(--accent-gold)}
+.syndrome-card .card-confidence{font-size:11px;padding:2px 8px;border-radius:var(--radius-sm);background:var(--accent-gold-subtle);color:var(--accent-gold)}
+.syndrome-card .card-desc{font-size:12px;color:var(--text-secondary);line-height:1.6;margin-bottom:8px}
+.syndrome-card .card-tags{display:flex;flex-wrap:wrap;gap:4px}
+.syndrome-card .card-tag{font-size:10px;padding:2px 6px;border-radius:var(--radius-sm);background:var(--bg-tertiary);color:var(--text-tertiary)}
+
+/* ============================================================
+   Formula Cards
+   ============================================================ */
+.formula-card{
+    background:var(--bg-card);border:1px solid var(--border-primary);
+    border-left:3px solid var(--accent-green);
+    border-radius:var(--radius-md);padding:14px;margin-bottom:10px;
+    transition:all var(--transition-fast);cursor:pointer;
+}
+.formula-card:hover{border-color:var(--accent-green);border-left-color:var(--accent-green-light);box-shadow:0 0 15px rgba(80,176,112,0.1),var(--shadow-md);transform:translateX(2px)}
+.formula-card .formula-name{font-family:var(--font-serif);font-size:14px;font-weight:600;color:var(--accent-green);margin-bottom:4px}
+.formula-card .formula-source{font-size:11px;color:var(--text-tertiary);margin-bottom:8px}
+.formula-card .formula-ingredients{font-size:12px;color:var(--text-secondary);line-height:1.6}
+.formula-card .formula-ingredients span{display:inline-block;padding:1px 6px;background:var(--bg-tertiary);border-radius:var(--radius-sm);margin:2px 2px;font-size:11px}
+.formula-card .ni-comment{margin-top:8px;padding:8px 10px;background:var(--accent-gold-subtle);border-left:3px solid var(--accent-gold);border-radius:0 var(--radius-sm) var(--radius-sm) 0;font-size:11px;color:var(--text-secondary);line-height:1.6}
+
+/* ============================================================
+   Acupoint Detail
+   ============================================================ */
+.acupoint-detail-card{
+    background:var(--bg-card);border:1px solid var(--border-primary);
+    border-radius:var(--radius-md);padding:14px;margin-bottom:10px;
+}
+.acupoint-detail-card .point-name{font-family:var(--font-serif);font-size:15px;font-weight:600;color:var(--accent-purple);margin-bottom:2px}
+.acupoint-detail-card .point-code{font-size:12px;color:var(--text-tertiary);margin-bottom:8px}
+.acupoint-detail-card .point-location{font-size:12px;color:var(--text-secondary);margin-bottom:6px;padding:6px 8px;background:var(--bg-tertiary);border-radius:var(--radius-sm)}
+.acupoint-detail-card .point-indications{font-size:12px;color:var(--text-secondary);margin-bottom:6px}
+.acupoint-detail-card .point-needling{font-size:12px;color:var(--text-secondary);margin-bottom:6px;padding:6px 8px;background:rgba(80,96,192,0.08);border-radius:var(--radius-sm)}
+.acupoint-detail-card .point-ni-comment{margin-top:8px;padding:8px 10px;background:var(--accent-gold-subtle);border-left:3px solid var(--accent-gold);border-radius:0 var(--radius-sm) var(--radius-sm) 0;font-size:11px;color:var(--text-secondary);line-height:1.6}
+
+/* ============================================================
+   Prescription Editor
+   ============================================================ */
+.prescription-editor{padding:12px 16px}
+.prescription-editor .rx-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.prescription-editor .rx-header h4{font-family:var(--font-serif);font-size:14px;color:var(--accent-gold)}
+.prescription-editor .rx-actions{display:flex;gap:6px}
+.rx-btn{padding:4px 12px;background:var(--bg-tertiary);border:1px solid var(--border-primary);border-radius:var(--radius-sm);color:var(--text-secondary);font-size:12px;cursor:pointer;transition:all var(--transition-fast)}
+.rx-btn:hover{background:var(--bg-hover);color:var(--accent-gold);border-color:var(--accent-gold)}
+.rx-btn.primary{background:var(--accent-gold);color:var(--bg-primary);border-color:var(--accent-gold)}
+.rx-btn.primary:hover{background:var(--accent-gold-light)}
+.rx-item{display:flex;align-items:center;gap:8px;padding:8px 10px;background:var(--bg-tertiary);border:1px solid var(--border-secondary);border-radius:var(--radius-sm);margin-bottom:6px;transition:all var(--transition-fast)}
+.rx-item:hover{border-color:var(--border-accent)}
+.rx-item .rx-herb-name{flex:1;font-size:13px;color:var(--text-primary)}
+.rx-item .rx-dosage{width:50px;text-align:center;padding:2px 4px;background:var(--bg-input);border:1px solid var(--border-primary);border-radius:var(--radius-sm);color:var(--text-primary);font-size:12px;outline:none}
+.rx-item .rx-dosage:focus{border-color:var(--accent-gold)}
+.rx-item .rx-unit{font-size:11px;color:var(--text-tertiary);width:24px}
+.rx-item .rx-remove{width:20px;height:20px;background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;border-radius:var(--radius-sm);transition:all var(--transition-fast)}
+.rx-item .rx-remove:hover{background:var(--accent-red);color:white}
+.rx-add-form{display:flex;gap:6px;margin-top:8px}
+.rx-add-form input{flex:1;padding:6px 10px;background:var(--bg-input);border:1px solid var(--border-primary);border-radius:var(--radius-sm);color:var(--text-primary);font-size:12px;outline:none}
+.rx-add-form input:focus{border-color:var(--accent-gold)}
+
+/* ============================================================
+   Modal
+   ============================================================ */
+.modal-overlay{
+    position:fixed;top:0;left:0;right:0;bottom:0;
+    background:var(--bg-modal-overlay);z-index:1000;
+    display:none;align-items:center;justify-content:center;
+    animation:fadeIn 0.2s ease;
+}
+.modal-overlay.active{display:flex}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes slideUp{from{transform:translateY(20px);opacity:0}to{transform:translateY(0);opacity:1}}
+.modal{
+    background:var(--bg-card);border:1px solid var(--border-primary);
+    border-radius:var(--radius-xl);box-shadow:var(--shadow-lg);
+    width:90%;max-width:700px;max-height:85vh;overflow:hidden;
+    display:flex;flex-direction:column;animation:slideUp 0.3s ease;
+}
+.modal.modal-lg{max-width:900px}
+.modal.modal-sm{max-width:480px}
+.modal-header{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--border-primary);background:var(--bg-secondary)}
+.modal-header h2{font-family:var(--font-serif);font-size:16px;font-weight:600;color:var(--accent-gold)}
+.modal-close{width:30px;height:30px;background:none;border:1px solid var(--border-primary);border-radius:var(--radius-sm);color:var(--text-tertiary);font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all var(--transition-fast)}
+.modal-close:hover{background:var(--accent-red);color:white;border-color:var(--accent-red)}
+.modal-body{padding:20px;overflow-y:auto;flex:1}
+.modal-footer{display:flex;align-items:center;justify-content:flex-end;gap:8px;padding:12px 20px;border-top:1px solid var(--border-primary);background:var(--bg-secondary)}
+
+/* ============================================================
+   Patient List
+   ============================================================ */
+.patient-list{list-style:none}
+.patient-item{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--border-secondary);border-radius:var(--radius-md);margin-bottom:8px;cursor:pointer;transition:all var(--transition-fast)}
+.patient-item:hover{border-color:var(--accent-gold);background:var(--accent-gold-subtle)}
+.patient-item .patient-avatar{width:36px;height:36px;border-radius:50%;background:var(--accent-gold-subtle);display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--accent-gold);font-weight:600}
+.patient-item .patient-info{flex:1}
+.patient-item .patient-name{font-size:14px;font-weight:500;color:var(--text-primary)}
+.patient-item .patient-meta{font-size:11px;color:var(--text-tertiary)}
+.patient-form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.patient-form .full-width{grid-column:1/-1}
+
+/* ============================================================
+   Print Styles
+   ============================================================ */
+.prescription-print{font-family:var(--font-serif);padding:20px;background:#fff;color:#000}
+.prescription-print .rx-print-header{text-align:center;border-bottom:2px solid #000;padding-bottom:16px;margin-bottom:20px}
+.prescription-print .rx-print-header h1{font-size:22px;margin-bottom:4px}
+.prescription-print .rx-print-header p{font-size:12px;color:#666}
+.prescription-print .rx-print-info{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:20px;font-size:13px}
+.prescription-print .rx-print-herbs{border:1px solid #000;padding:12px;margin-bottom:16px}
+.prescription-print .rx-print-herb-row{display:flex;justify-content:space-between;padding:4px 0;font-size:14px;border-bottom:1px dashed #ccc}
+.prescription-print .rx-print-herb-row:last-child{border-bottom:none}
+.prescription-print .rx-print-footer{margin-top:30px;display:flex;justify-content:space-between;font-size:12px;color:#666}
+.prescription-print .rx-print-stamp{margin-top:40px;text-align:right}
+
+/* ============================================================
+   Footer
+   ============================================================ */
+.footer{
+    height:var(--footer-height);background:var(--bg-secondary);
+    border-top:1px solid var(--border-primary);
+    display:flex;align-items:center;justify-content:center;
+    padding:0 16px;font-size:11px;color:var(--text-muted);gap:8px;
+    transition:background var(--transition-normal),border-color var(--transition-normal);
+    position:relative;letter-spacing:0.3px;
+}
+.footer::before{
+    content:'';position:absolute;top:-1px;left:0;right:0;
+    height:1px;
+    background:linear-gradient(90deg,transparent 5%,var(--accent-gold) 50%,transparent 95%);
+    opacity:0.3;pointer-events:none;
+}
+.footer .disclaimer-icon{color:var(--accent-red);font-size:12px}
+
+/* ============================================================
+   Buttons
+   ============================================================ */
+.btn{padding:8px 16px;border:1px solid var(--border-primary);border-radius:var(--radius-md);font-size:13px;font-family:var(--font-sans);cursor:pointer;transition:all var(--transition-fast);display:inline-flex;align-items:center;gap:6px;position:relative;overflow:hidden}
+.btn::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,0.1),transparent);opacity:0;transition:opacity var(--transition-fast)}
+.btn:active::after{opacity:1}
+.btn-primary{background:linear-gradient(135deg,var(--accent-gold),var(--accent-gold-dark));color:var(--bg-primary);border-color:var(--accent-gold);font-weight:500;box-shadow:0 2px 8px rgba(201,169,110,0.25)}
+.btn-primary:hover{background:linear-gradient(135deg,var(--accent-gold-light),var(--accent-gold));transform:translateY(-1px);box-shadow:0 4px 16px rgba(201,169,110,0.35)}
+.btn-primary:active{transform:translateY(0);box-shadow:0 1px 4px rgba(201,169,110,0.2)}
+.btn-secondary{background:var(--bg-tertiary);color:var(--text-secondary)}
+.btn-secondary:hover{background:var(--bg-hover);color:var(--text-primary);transform:translateY(-1px);box-shadow:var(--shadow-sm)}
+.btn-danger{background:var(--accent-red);color:white;border-color:var(--accent-red)}
+.btn-danger:hover{background:var(--accent-red-light);transform:translateY(-1px);box-shadow:0 4px 12px rgba(199,80,80,0.3)}
+.btn-ghost{background:transparent;color:var(--text-secondary)}
+.btn-ghost:hover{background:var(--bg-hover);color:var(--text-primary)}
+.btn-lg{padding:12px 24px;font-size:15px;border-radius:var(--radius-lg)}
+.btn-sm{padding:4px 10px;font-size:11px;border-radius:var(--radius-sm)}
+
+/* ============================================================
+   Tags
+   ============================================================ */
+.tag{display:inline-block;padding:2px 8px;border-radius:var(--radius-sm);font-size:11px;font-weight:500}
+.tag-gold{background:var(--accent-gold-subtle);color:var(--accent-gold)}
+.tag-red{background:rgba(199,80,80,0.15);color:var(--accent-red)}
+.tag-green{background:rgba(80,176,112,0.15);color:var(--accent-green)}
+.tag-blue{background:rgba(80,128,192,0.15);color:var(--accent-blue)}
+.tag-purple{background:rgba(144,96,192,0.15);color:var(--accent-purple)}
+.tag-orange{background:rgba(208,128,64,0.15);color:var(--accent-orange)}
+.tag-cyan{background:rgba(64,176,176,0.15);color:var(--accent-cyan)}
+
+/* ============================================================
+   Toast
+   ============================================================ */
+.toast-container{position:fixed;top:70px;right:20px;z-index:2000;display:flex;flex-direction:column;gap:8px}
+.toast{padding:10px 16px;background:var(--bg-card);border:1px solid var(--border-primary);border-radius:var(--radius-md);box-shadow:var(--shadow-lg);font-size:13px;color:var(--text-primary);display:flex;align-items:center;gap:8px;animation:slideInRight 0.3s ease;min-width:240px}
+@keyframes slideInRight{from{transform:translateX(100%);opacity:0}to{transform:translateX(0);opacity:1}}
+.toast.toast-success{border-left:3px solid var(--accent-green)}
+.toast.toast-error{border-left:3px solid var(--accent-red)}
+.toast.toast-info{border-left:3px solid var(--accent-blue)}
+.toast.toast-warning{border-left:3px solid var(--accent-orange)}
+
+/* ============================================================
+   Empty State
+   ============================================================ */
+.empty-state{text-align:center;padding:40px 20px;color:var(--text-muted)}
+.empty-state .empty-icon{font-size:36px;margin-bottom:12px;opacity:0.5;display:inline-block;animation:empty-pulse 3s ease-in-out infinite}
+.empty-state .empty-text{font-size:13px;line-height:1.8}
+@keyframes empty-pulse{0%,100%{opacity:0.4;transform:scale(1)}50%{opacity:0.6;transform:scale(1.05)}}
+
+/* ============================================================
+   Animations
+   ============================================================ */
+@keyframes pulse-gold{0%,100%{box-shadow:0 0 0 0 var(--accent-gold-glow)}50%{box-shadow:0 0 0 8px transparent}}
+.pulse{animation:pulse-gold 2s infinite}
+.skeleton{background:linear-gradient(90deg,var(--bg-tertiary) 25%,var(--bg-hover) 50%,var(--bg-tertiary) 75%);background-size:200% 100%;animation:shimmer 1.5s infinite;border-radius:var(--radius-sm)}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+
+/* ============================================================
+   Responsive
+   ============================================================ */
+@media(max-width:1200px){.navbar-logo .logo-text{font-size:14px}.panel-left,.panel-right{min-width:240px}}
+@media(max-width:1024px){html{min-width:1024px}}
+
+/* ============================================================
+   Print
+   ============================================================ */
+@media print{
+    .navbar,.footer,.panel-left,.resize-handle,.model-toolbar,.meridian-filter,.graph-controls,.graph-legend,.modal-overlay,.toast-container{display:none !important}
+    .main-container{height:auto !important}
+    .panel-center,.panel-right{width:100% !important;max-width:100% !important;overflow:visible !important;border:none !important}
+    body{overflow:visible !important;background:white !important;color:black !important}
+}
+
+/* ============================================================
+   中医辨证模块样式 (module-diagnosis.js)
+   ============================================================ */
+
+/* --- 1. 问诊表单头部 --- */
+.tcm-diag-section-header {
+    padding: 16px;
+    border-bottom: 1px solid var(--border-secondary);
+}
+.tcm-diag-section-title {
+    font-family: var(--font-serif);
+    color: var(--accent-gold);
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 4px;
+}
+.tcm-diag-section-desc {
+    color: var(--text-tertiary);
+    font-size: 12px;
+}
+
+/* --- 2. 十问歌表单 --- */
+.tcm-diag-ten-questions {
+    padding: 0 16px 16px;
+}
+.tcm-diag-question-category {
+    margin-bottom: 16px;
+}
+.tcm-diag-cat-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border-secondary);
+}
+.tcm-diag-cat-label {
+    font-family: var(--font-serif);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent-gold);
+}
+.tcm-diag-cat-desc {
+    font-size: 11px;
+    color: var(--text-tertiary);
+}
+.tcm-diag-symptoms-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+.tcm-diag-symptom-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border-primary);
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 12px;
+    color: var(--text-secondary);
+    transition: all 0.2s ease;
+    user-select: none;
+}
+.tcm-diag-symptom-item:hover {
+    border-color: var(--border-accent);
+    background: var(--bg-hover);
+}
+.tcm-diag-symptom-item.checked {
+    background: var(--accent-gold-subtle);
+    border-color: var(--accent-gold);
+    color: var(--accent-gold);
+}
+.tcm-diag-symptom-item input[type="checkbox"] {
+    display: none;
+}
+.tcm-diag-symptom-check {
+    width: 14px;
+    height: 14px;
+    border: 1.5px solid var(--border-primary);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all var(--transition-fast);
+    font-size: 10px;
+    color: transparent;
+}
+.tcm-diag-symptom-item.checked .tcm-diag-symptom-check {
+    background: var(--accent-gold);
+    border-color: var(--accent-gold);
+    color: var(--bg-primary);
+}
+.tcm-diag-symptom-name {
+    white-space: nowrap;
+}
+.tcm-diag-symptom-desc {
+    font-size: 10px;
+    color: var(--text-muted);
+    margin-left: auto;
+}
+
+/* --- 3. 自定义症状 --- */
+.tcm-diag-custom-symptom {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+}
+.tcm-diag-custom-input {
+    flex: 1;
+    padding: 8px 12px;
+    background: var(--bg-input);
+    border: 1px solid var(--border-primary);
+    border-radius: var(--radius-md);
+    color: var(--text-primary);
+    font-size: 13px;
+    outline: none;
+    transition: border-color var(--transition-fast);
+}
+.tcm-diag-custom-input:focus {
+    border-color: var(--accent-gold);
+    box-shadow: 0 0 0 3px var(--accent-gold-glow);
+}
+.tcm-diag-custom-btn {
+    padding: 6px 12px;
+    background: rgba(80,176,112,0.15);
+    color: var(--accent-green);
+    border: 1px solid rgba(80,176,112,0.3);
+    border-radius: var(--radius-md);
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+}
+.tcm-diag-custom-btn:hover {
+    background: rgba(80,176,112,0.25);
+}
+.tcm-diag-custom-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 8px;
+}
+.tcm-diag-custom-tag {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 10px;
+    background: var(--accent-gold-subtle);
+    border-radius: 12px;
+    font-size: 11px;
+    color: var(--accent-gold);
+}
+.tcm-diag-custom-tag-remove {
+    cursor: pointer;
+    opacity: 0.6;
+    transition: opacity var(--transition-fast);
+}
+.tcm-diag-custom-tag-remove:hover {
+    opacity: 1;
+}
+
+/* --- 4. 舌诊脉诊 --- */
+.tcm-diag-tongue-pulse-section {
+    padding: 16px;
+    border-top: 1px solid var(--border-secondary);
+}
+.tcm-diag-tongue-section {
+    margin-bottom: 16px;
+}
+.tcm-diag-pulse-section {
+    margin-bottom: 0;
+}
+.tcm-diag-sub-title {
+    font-family: var(--font-serif);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent-gold);
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border-secondary);
+}
+.tcm-diag-select-group {
+    margin-bottom: 10px;
+}
+.tcm-diag-select-label {
+    display: block;
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-bottom: 4px;
+}
+.tcm-diag-select {
+    width: 100%;
+    padding: 8px 12px;
+    background: var(--bg-input);
+    border: 1px solid var(--border-primary);
+    border-radius: var(--radius-md);
+    color: var(--text-primary);
+    font-size: 13px;
+    appearance: none;
+    cursor: pointer;
+    outline: none;
+    transition: border-color var(--transition-fast);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236a6a7a' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    padding-right: 32px;
+}
+.tcm-diag-select:focus {
+    border-color: var(--accent-gold);
+    box-shadow: 0 0 0 3px var(--accent-gold-glow);
+}
+.tcm-diag-pulse-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+.tcm-diag-pulse-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border-primary);
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 12px;
+    color: var(--text-secondary);
+    transition: all 0.2s;
+    user-select: none;
+}
+.tcm-diag-pulse-item:hover {
+    border-color: var(--border-accent);
+    background: var(--bg-hover);
+}
+.tcm-diag-pulse-item.checked {
+    background: var(--accent-gold-subtle);
+    border-color: var(--accent-gold);
+    color: var(--accent-gold);
+}
+.tcm-diag-pulse-item input[type="checkbox"] {
+    display: none;
+}
+.tcm-diag-pulse-check {
+    width: 14px;
+    height: 14px;
+    border: 1.5px solid var(--border-primary);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all var(--transition-fast);
+    font-size: 10px;
+    color: transparent;
+}
+.tcm-diag-pulse-item.checked .tcm-diag-pulse-check {
+    background: var(--accent-gold);
+    border-color: var(--accent-gold);
+    color: var(--bg-primary);
+}
+.tcm-diag-pulse-name {
+    white-space: nowrap;
+}
+.tcm-diag-pulse-desc {
+    font-size: 10px;
+    color: var(--text-muted);
+    margin-left: auto;
+}
+
+/* --- 5. 操作按钮 --- */
+.tcm-diag-actions {
+    display: flex;
+    gap: 8px;
+    padding: 16px;
+    border-top: 1px solid var(--border-secondary);
+}
+.tcm-diag-btn {
+    padding: 10px 20px;
+    border: 1px solid var(--border-primary);
+    border-radius: var(--radius-md);
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-sans);
+    background: transparent;
+    color: var(--text-primary);
+}
+.tcm-diag-btn-primary {
+    background: var(--accent-gold);
+    color: var(--bg-primary);
+    border-color: var(--accent-gold);
+    font-weight: 600;
+}
+.tcm-diag-btn-primary:hover {
+    background: var(--accent-gold-light);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px var(--accent-gold-glow);
+}
+.tcm-diag-btn-secondary {
+    background: var(--bg-tertiary);
+    color: var(--text-secondary);
+}
+.tcm-diag-btn-secondary:hover {
+    background: var(--bg-hover);
+    color: var(--text-primary);
+}
+.tcm-diag-btn-sm {
+    padding: 6px 12px;
+    font-size: 12px;
+}
+.tcm-diag-btn-add {
+    background: rgba(80,176,112,0.15);
+    color: var(--accent-green);
+    border-color: rgba(80,176,112,0.3);
+}
+.tcm-diag-btn-add:hover {
+    background: rgba(80,176,112,0.25);
+}
+.tcm-diag-btn-success {
+    background: var(--accent-green);
+    color: white;
+    border-color: var(--accent-green);
+}
+.tcm-diag-btn-success:hover {
+    background: var(--accent-green-light);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(80,176,112,0.3);
+}
+
+/* --- 6. 辨证结果 --- */
+.tcm-diag-result-wrapper {
+    padding: 16px;
+}
+.tcm-diag-result-title {
+    font-family: var(--font-serif);
+    font-size: 16px;
+    font-weight: bold;
+    color: var(--accent-gold);
+    margin-bottom: 16px;
+}
+.tcm-diag-result-empty {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--text-muted);
+}
+.tcm-diag-primary-card {
+    background: linear-gradient(135deg, var(--accent-gold-subtle), transparent);
+    border: 1px solid var(--accent-gold);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow-gold);
+}
+.tcm-diag-primary-label {
+    font-size: 11px;
+    color: var(--text-tertiary);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 6px;
+}
+.tcm-diag-primary-name {
+    font-family: var(--font-serif);
+    font-size: 22px;
+    font-weight: bold;
+    color: var(--accent-gold);
+    margin-bottom: 4px;
+}
+.tcm-diag-primary-match {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+.tcm-diag-progress-bar {
+    height: 6px;
+    background: var(--bg-tertiary);
+    border-radius: 3px;
+    margin-top: 8px;
+    overflow: hidden;
+}
+.tcm-diag-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent-gold-dark), var(--accent-gold));
+    border-radius: 3px;
+    transition: width 0.8s ease;
+}
+.tcm-diag-progress-sm {
+    height: 4px;
+}
+.tcm-diag-progress-fill-secondary {
+    background: linear-gradient(90deg, var(--accent-blue), var(--accent-blue-light));
+}
+
+/* --- 7. 兼夹证 --- */
+.tcm-diag-secondary-section {
+    margin-bottom: 16px;
+}
+.tcm-diag-secondary-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-primary);
+    border-radius: var(--radius-md);
+    padding: 14px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.tcm-diag-secondary-card:hover {
+    border-color: var(--accent-gold);
+    box-shadow: var(--shadow-gold);
+}
+.tcm-diag-secondary-name {
+    font-family: var(--font-serif);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--accent-gold);
+    margin-bottom: 2px;
+}
+.tcm-diag-secondary-match {
+    font-size: 12px;
+    color: var(--text-tertiary);
+}
+
+/* --- 8. 病机分析 --- */
+.tcm-diag-pathogenesis-section {
+    margin-bottom: 16px;
+}
+.tcm-diag-pathogenesis-text {
+    font-family: var(--font-serif);
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--text-secondary);
+    padding: 12px 16px;
+    background: var(--bg-tertiary);
+    border-radius: var(--radius-md);
+    border-left: 3px solid var(--accent-gold);
+    white-space: pre-wrap;
+}
+
+/* --- 9. 舌脉印证 --- */
+.tcm-diag-tp-section {
+    margin-bottom: 16px;
+}
+.tcm-diag-tp-text {
+    font-family: var(--font-serif);
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--text-secondary);
+    padding: 12px 16px;
+    background: var(--bg-tertiary);
+    border-radius: var(--radius-md);
+    border-left: 3px solid var(--accent-cyan);
+    white-space: pre-wrap;
+}
+
+/* --- 10. 推荐经方 --- */
+.tcm-diag-formula-section {
+    margin-bottom: 16px;
+}
+.tcm-diag-formula-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-primary);
+    border-radius: var(--radius-md);
+    padding: 14px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.tcm-diag-formula-card:hover {
+    border-color: var(--accent-green);
+    box-shadow: 0 0 15px rgba(80,176,112,0.1);
+}
+.tcm-diag-formula-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+.tcm-diag-formula-rank {
+    width: 22px;
+    height: 22px;
+    background: var(--accent-green);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+.tcm-diag-formula-name {
+    font-family: var(--font-serif);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--accent-green);
+}
+.tcm-diag-formula-source {
+    font-size: 11px;
+    color: var(--text-tertiary);
+    margin-left: auto;
+}
+.tcm-diag-formula-indications {
+    font-size: 12px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 8px;
+}
+.tcm-diag-formula-ingredients {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-bottom: 6px;
+}
+.tcm-diag-formula-ingredients span {
+    padding: 2px 8px;
+    background: var(--bg-tertiary);
+    border-radius: var(--radius-sm);
+    font-size: 11px;
+    color: var(--text-secondary);
+}
+.tcm-diag-formula-contraindications {
+    font-size: 11px;
+    color: var(--accent-red);
+    padding: 6px 10px;
+    background: rgba(199,80,80,0.08);
+    border-radius: var(--radius-sm);
+    margin-bottom: 8px;
+}
+.tcm-diag-formula-actions {
+    display: flex;
+    gap: 6px;
+}
+
+/* --- 11. 推荐针灸 --- */
+.tcm-diag-acupoint-section {
+    margin-bottom: 16px;
+}
+.tcm-diag-acupoint-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+.tcm-diag-acupoint-tag {
+    padding: 4px 12px;
+    background: rgba(144,96,192,0.12);
+    border: 1px solid rgba(144,96,192,0.25);
+    border-radius: 16px;
+    font-size: 12px;
+    color: var(--accent-purple);
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.tcm-diag-acupoint-tag:hover {
+    background: rgba(144,96,192,0.2);
+    border-color: var(--accent-purple);
+}
+
+/* --- 12. 方剂编辑器 --- */
+.tcm-diag-editor-wrapper {
+    padding: 16px;
+}
+.tcm-diag-editor-title {
+    font-family: var(--font-serif);
+    font-size: 16px;
+    font-weight: bold;
+    color: var(--accent-green);
+    margin-bottom: 16px;
+}
+.tcm-diag-editor-info {
+    margin-bottom: 16px;
+}
+.tcm-diag-editor-field {
+    margin-bottom: 10px;
+}
+.tcm-diag-editor-field label {
+    display: block;
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-bottom: 4px;
+}
+.tcm-diag-editor-input {
+    width: 100%;
+    padding: 8px 12px;
+    background: var(--bg-input);
+    border: 1px solid var(--border-primary);
+    border-radius: var(--radius-md);
+    color: var(--text-primary);
+    font-size: 13px;
+    outline: none;
+    transition: border-color var(--transition-fast);
+}
+.tcm-diag-editor-input:focus {
+    border-color: var(--accent-gold);
+    box-shadow: 0 0 0 3px var(--accent-gold-glow);
+}
+.tcm-diag-editor-ingredients {
+    margin-bottom: 16px;
+}
+.tcm-diag-ingredients-list {
+    /* 药味列表容器 */
+}
+.tcm-diag-ingredient-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border-secondary);
+    border-radius: var(--radius-sm);
+    margin-bottom: 6px;
+    transition: all 0.2s;
+}
+.tcm-diag-ingredient-row:hover {
+    border-color: var(--border-accent);
+}
+.tcm-diag-ingredient-name {
+    flex: 1;
+    font-size: 13px;
+    color: var(--text-primary);
+}
+.tcm-diag-herb-link {
+    color: var(--accent-blue);
+    cursor: pointer;
+    transition: opacity var(--transition-fast);
+}
+.tcm-diag-herb-link:hover {
+    text-decoration: underline;
+    opacity: 0.8;
+}
+.tcm-diag-dosage-input {
+    width: 50px;
+    text-align: center;
+    padding: 4px 6px;
+    background: var(--bg-input);
+    border: 1px solid var(--border-primary);
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+    font-size: 12px;
+    outline: none;
+}
+.tcm-diag-dosage-input:focus {
+    border-color: var(--accent-gold);
+}
+.tcm-diag-add-herb-row {
+    display: flex;
+    gap: 6px;
+    margin-top: 8px;
+}
+.tcm-diag-editor-select {
+    flex: 1;
+    width: 100%;
+    padding: 8px 12px;
+    background: var(--bg-input);
+    border: 1px solid var(--border-primary);
+    border-radius: var(--radius-md);
+    color: var(--text-primary);
+    font-size: 13px;
+    appearance: none;
+    cursor: pointer;
+    outline: none;
+    transition: border-color var(--transition-fast);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236a6a7a' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    padding-right: 32px;
+}
+.tcm-diag-editor-select:focus {
+    border-color: var(--accent-gold);
+    box-shadow: 0 0 0 3px var(--accent-gold-glow);
+}
+.tcm-diag-editor-input-sm {
+    width: 60px;
+    padding: 6px 8px;
+    background: var(--bg-input);
+    border: 1px solid var(--border-primary);
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+    font-size: 12px;
+    outline: none;
+    text-align: center;
+}
+.tcm-diag-editor-input-sm:focus {
+    border-color: var(--accent-gold);
+}
+.tcm-diag-editor-select-sm {
+    width: 60px;
+    padding: 6px 8px;
+    background: var(--bg-input);
+    border: 1px solid var(--border-primary);
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+    font-size: 12px;
+    appearance: none;
+    cursor: pointer;
+    outline: none;
+}
+.tcm-diag-editor-preparation {
+    margin-bottom: 16px;
+}
+.tcm-diag-editor-textarea {
+    width: 100%;
+    padding: 8px 12px;
+    background: var(--bg-input);
+    border: 1px solid var(--border-primary);
+    border-radius: var(--radius-md);
+    color: var(--text-primary);
+    font-size: 13px;
+    outline: none;
+    resize: vertical;
+    min-height: 60px;
+    font-family: var(--font-sans);
+    transition: border-color var(--transition-fast);
+}
+.tcm-diag-editor-textarea:focus {
+    border-color: var(--accent-gold);
+    box-shadow: 0 0 0 3px var(--accent-gold-glow);
+}
+.tcm-diag-editor-notes {
+    margin-bottom: 16px;
+}
+.tcm-diag-editor-actions {
+    display: flex;
+    gap: 8px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border-secondary);
+}
+
+/* --- 13. 处方 --- */
+.tcm-diag-prescription-panel {
+    /* 处方面板容器 */
+}
+.tcm-diag-prescription-wrapper {
+    /* 处方内容容器 */
+}
+.tcm-diag-prescription-iframe {
+    width: 100%;
+    border: none;
+    border-radius: var(--radius-md);
+}
+
+/* --- 14. 通知 --- */
+.tcm-diag-notification {
+    position: fixed;
+    top: 70px;
+    right: 20px;
+    z-index: 2000;
+    padding: 12px 20px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-primary);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lg);
+    font-size: 13px;
+    color: var(--text-primary);
+    animation: slideInRight 0.3s ease;
+}
+.tcm-diag-notification-success {
+    border-left: 3px solid var(--accent-green);
+}
+.tcm-diag-notification-error {
+    border-left: 3px solid var(--accent-red);
+}
+.tcm-diag-notification-warning {
+    border-left: 3px solid var(--accent-orange);
+}
+.tcm-diag-notification-info {
+    border-left: 3px solid var(--accent-blue);
+}
+
+/* --- 15. 面板容器 --- */
+.tcm-diag-form-panel {
+    /* 问诊表单面板 */
+}
+.tcm-diag-result-panel {
+    /* 辨证结果面板 */
+}
+.tcm-diag-formula-panel {
+    /* 方剂面板 */
+}
+
+    </style>
+</head>
+<body>
+
+    <!-- ============================================================
+         Top Navigation Bar
+         ============================================================ -->
+    <nav class="navbar">
+        <div class="navbar-logo">
+            <div class="logo-icon">&#x9488;</div>
+            <span class="logo-text">倪海厦中医辨证问诊针灸系统</span>
+        </div>
+        <div class="navbar-search">
+            <span class="search-icon">&#128269;</span>
+            <input type="text" id="globalSearch" placeholder="搜索穴位、方剂、中药、证候、患者..." autocomplete="off">
+            <div class="search-results" id="searchResults"></div>
+        </div>
+        <div class="navbar-actions">
+            <button class="nav-btn" id="btnNewPatient" title="新建患者"><span>+</span> 新建患者</button>
+            <button class="nav-btn" id="btnPatientList" title="患者列表"><span>&#128101;</span> 患者管理</button>
+            <button class="nav-btn theme-toggle-btn" id="btnThemeToggle" title="切换主题"><span id="themeIcon">&#9790;</span></button>
+        </div>
+    </nav>
+
+    <!-- ============================================================
+         Main Content Area - Three Column Layout
+         ============================================================ -->
+    <div class="main-container" id="mainContainer">
+
+        <!-- Left Panel: Diagnosis Form (filled by TCM_Diagnosis.init) -->
+        <div class="panel panel-left" id="panelLeft">
+            <div id="diagnosis-form-container">
+                <!-- TCM_Diagnosis.init() will dynamically populate this container
+                     with patient info form + ten-question inquiry form + tongue/pulse diagnosis -->
+                <div class="empty-state">
+                    <div class="empty-icon">&#128220;</div>
+                    <div class="empty-text">问诊模块加载中...</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Resize Handle Left -->
+        <div class="resize-handle" id="resizeHandleLeft"></div>
+
+        <!-- Center Panel: 3D Model + Knowledge Graph (Tabs) -->
+        <div class="panel panel-center" id="panelCenter">
+            <div class="tab-bar">
+                <div class="tab-item active" data-tab="model3d" role="tab" tabindex="0"><span class="tab-icon">🌍</span> 3D人体模型</div>
+                <div class="tab-item" data-tab="knowledgeGraph" role="tab" tabindex="0"><span class="tab-icon">🔗</span> 知识图谱</div>
+                <div class="tab-item" data-tab="meridianClock" role="tab" tabindex="0"><span class="tab-icon">⏰</span> 子午流注</div>
+                <div class="tab-item" data-tab="wuYunLiuQi" role="tab" tabindex="0"><span class="tab-icon">🌀</span> 五运六气</div>
+                <div class="tab-item" data-tab="jingFang" role="tab" tabindex="0"><span class="tab-icon">📜</span> 经方库</div>
+                <div class="tab-item" data-tab="benCao" role="tab" tabindex="0"><span class="tab-icon">🌱</span> 神农本草经</div>
+                <div class="tab-item" data-tab="zhenJiu" role="tab" tabindex="0"><span class="tab-icon">🩹</span> 针灸库</div>
+                <div class="tab-item" data-tab="videos" role="tab" tabindex="0"><span class="tab-icon">🎬</span> 教学视频</div>
+                <div class="tab-item" data-tab="tianJi" role="tab" tabindex="0"><span class="tab-icon">🔮</span> 天纪</div>
+                <div class="tab-item" data-tab="renJi" role="tab" tabindex="0"><span class="tab-icon">📖</span> 人纪</div>
+            </div>
+
+            <div class="tab-body">
+            <!-- Tab: 3D Model -->
+            <div class="tab-content active" id="tabModel3d">
+                <div class="model-container" id="model-3d-container">
+                    <div class="model-info-overlay" id="modelInfoOverlay">
+                        <div class="info-title" id="infoTitle">--</div>
+                        <div class="info-detail" id="infoDetail">--</div>
+                    </div>
+                    <div class="meridian-filter" id="meridianFilter"></div>
+                    <div class="model-toolbar">
+                        <button id="btnResetView" title="重置视角">&#8634;</button>
+                        <button id="btnToggleLabels" title="显示/隐藏标签">Aa</button>
+                        <button id="btnToggleAllPoints" title="显示/隐藏所有穴位">&#9679;</button>
+                        <button id="btnFrontView" title="正面视图">&#9634;</button>
+                        <button id="btnBackView" title="背面视图">&#9634;</button>
+                        <button id="btnLeftView" title="左侧面">&#9664;</button>
+                        <button id="btnRightView" title="右侧面">&#9654;</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab: Knowledge Graph -->
+            <div class="tab-content" id="tabKnowledgeGraph">
+                <div class="graph-container" id="graph-container">
+                    <div class="graph-controls">
+                        <button id="btnGraphReset">&#8634; 重置</button>
+                        <button id="btnGraphFilter">&#9776; 筛选</button>
+                    </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab: 子午流注 -->
+            <div class="tab-content" id="tabMeridianClock">
+                <div id="meridian-clock-container" style="width:100%;height:100%;position:relative;overflow:hidden;"></div>
+            </div>
+
+            <!-- Tab: 五运六气 -->
+            <div class="tab-content" id="tabWuYunLiuQi">
+                <div id="wuyun-liuqi-container" style="position:absolute;inset:0;overflow-y:auto;padding:16px;"></div>
+            </div>
+
+            <!-- Tab: 经方库 -->
+            <div class="tab-content" id="tabJingFang">
+                <div id="jingfang-container" style="position:absolute;inset:0;overflow:hidden;"></div>
+            </div>
+
+            <!-- Tab: 神农本草经 -->
+            <div class="tab-content" id="tabBenCao">
+                <div id="bencao-container" style="position:absolute;inset:0;overflow-y:auto;"></div>
+            </div>
+
+            <!-- Tab: 针灸库 -->
+            <div class="tab-content" id="tabZhenJiu">
+                <div id="zhenjiu-container" style="position:absolute;inset:0;overflow:hidden;"></div>
+            </div>
+
+            <!-- Tab: 教学视频 -->
+            <div class="tab-content" id="tabVideos">
+                <div id="videos-container" style="position:absolute;inset:0;overflow:hidden;"></div>
+            </div>
+            <!-- Tab: 天纪 -->
+            <div class="tab-content" id="tabTianJi">
+                <div id="tianji-container" style="position:absolute;inset:0;overflow:hidden;"></div>
+            </div>
+            <!-- Tab: 人纪 -->
+            <div class="tab-content" id="tabRenJi">
+                <div id="renji-container" style="position:absolute;inset:0;overflow:hidden;"></div>
+            </div>
+            </div><!-- end tab-body -->
+        </div>
+        <div class="resize-handle" id="resizeHandleRight"></div>
+
+        <!-- Right Panel: Diagnosis Results + Formula Recommendations (filled by TCM_Diagnosis) -->
+        <div class="panel panel-right" id="panelRight">
+            <div id="result-panel">
+                <!-- TCM_Diagnosis will dynamically populate this container
+                     with diagnosis results, formula recommendations, acupoint details,
+                     and prescription editor -->
+                <div class="empty-state">
+                    <div class="empty-icon">&#128300;</div>
+                    <div class="empty-text">请在左侧完成问诊表单后<br>点击"开始辨证分析"</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================
+         Footer - Disclaimer
+         ============================================================ -->
+    <footer class="footer">
+        <span class="disclaimer-icon">&#9888;</span>
+        <span>免责声明：本系统仅供执业中医师临床学习与问诊参考使用，不构成任何医疗建议，非专业人员请勿擅自使用，针灸与方药操作必须由具备资质的执业医师完成</span>
+    </footer>
+
+    <!-- ============================================================
+         Toast Container
+         ============================================================ -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- ============================================================
+         External JS Modules
+         ============================================================ -->
+    <script src="js/module-3d.js"></script>
+    <script src="js/module-3d-2d-fallback.js"></script>
+    <script src="js/module-knowledge-graph.js?t=1"></script>
+    <script src="js/module-meridian-clock.js?t=1"></script>
+    <script src="js/module-wuyun-liuqi.js?t=1"></script>
+    <script src="js/module-jingfang.js?t=1"></script>
+    <script src="js/module-bencao.js?t=1"></script>
+    <script src="js/module-zhenjiu.js?t=1"></script>
+    <script src="js/module-diagnosis.js?t=1"></script>
+    <script src="js/module-patients.js?t=1"></script>
+    <script src="js/module-videos.js?t=1"></script>
+    <script src="js/module-tianji-v107.js?t=1"></script>
+    <script src="js/module-tcm-simulation.js?t=1"></script>
+    <script src="js/module-renji.js?t=1"></script>
+
+    <!-- ============================================================
+         Inline JavaScript - Event Bus, Data Loading, Module Init,
+         Cross-Module Links, UI Interactions
+         ============================================================ -->
+    <script>
+    (function () {
+        'use strict';
+
+        // ============================================================
+        // Global Event Bus
+        // ============================================================
+        const EventBus = {
+            _events: {},
+            on(event, callback) {
+                if (!this._events[event]) this._events[event] = [];
+                this._events[event].push(callback);
+            },
+            off(event, callback) {
+                if (!this._events[event]) return;
+                this._events[event] = this._events[event].filter(function (fn) { return fn !== callback; });
+            },
+            emit(event, data) {
+                if (!this._events[event]) return;
+                this._events[event].forEach(function (fn) {
+                    try { fn(data); } catch (err) { console.error('EventBus [' + event + ']:', err); }
+                });
+            }
+        };
+        window.EventBus = EventBus;
+
+        // ============================================================
+        // Utility Helpers
+        // ============================================================
+        function $(sel) { return document.querySelector(sel); }
+        function $$(sel) { return document.querySelectorAll(sel); }
+
+        function showToast(msg, type) {
+            type = type || 'info';
+            var c = $('#toastContainer'), t = document.createElement('div');
+            t.className = 'toast toast-' + type;
+            var icons = { success: '\u2713', error: '\u2717', info: '\u2139', warning: '\u26A0' };
+            t.innerHTML = '<span>' + (icons[type] || icons.info) + '</span><span>' + msg + '</span>';
+            c.appendChild(t);
+            setTimeout(function () {
+                t.style.opacity = '0';
+                t.style.transform = 'translateX(100%)';
+                t.style.transition = 'all 0.3s ease';
+                setTimeout(function () { t.remove(); }, 300);
+            }, 3000);
+        }
+        window.showToast = showToast;
+
+        function openModal(id) { var m = document.getElementById(id); if (m) m.classList.add('active'); }
+        function closeModal(id) { var m = document.getElementById(id); if (m) m.classList.remove('active'); }
+        window.openModal = openModal;
+        window.closeModal = closeModal;
+
+        // ============================================================
+        // Theme System
+        // ============================================================
+        function initTheme() {
+            var saved = localStorage.getItem('tcm_theme') || 'dark';
+            setTheme(saved);
+            $('#btnThemeToggle').addEventListener('click', function () {
+                setTheme(currentTheme === 'dark' ? 'light' : 'dark');
+            });
+        }
+
+        var currentTheme = 'dark';
+        function setTheme(theme) {
+            currentTheme = theme;
+            document.documentElement.setAttribute('data-theme', theme);
+            localStorage.setItem('tcm_theme', theme);
+            $('#themeIcon').textContent = theme === 'dark' ? '\u263E' : '\u2600';
+            if (window._meridianClock) window._meridianClock.setDark(theme === 'dark');
+            EventBus.emit('tcm:theme-changed', theme);
+        }
+
+        // ============================================================
+        // Panel Collapse
+        // ============================================================
+        function initPanelCollapse() {
+            $$('.panel-header').forEach(function (header) {
+                header.addEventListener('click', function () {
+                    var body = header.nextElementSibling;
+                    if (!body) return;
+                    header.classList.toggle('collapsed');
+                    body.classList.toggle('collapsed');
+                });
+            });
+        }
+
+        // ============================================================
+        // Resizable Panels (Drag to Resize)
+        // ============================================================
+        function initResizablePanels() {
+            var container = $('#mainContainer');
+
+            function createResizer(handle, leftPanel, rightPanel) {
+                var startX, startLeftW, startRightW;
+
+                handle.addEventListener('mousedown', function (e) {
+                    e.preventDefault();
+                    startX = e.clientX;
+                    startLeftW = leftPanel.getBoundingClientRect().width;
+                    startRightW = rightPanel.getBoundingClientRect().width;
+                    handle.classList.add('active');
+                    document.body.style.cursor = 'col-resize';
+                    document.body.style.userSelect = 'none';
+
+                    function onMove(e) {
+                        var diff = e.clientX - startX;
+                        var cw = container.getBoundingClientRect().width;
+                        var minL = parseInt(getComputedStyle(leftPanel).minWidth) || 240;
+                        var minR = parseInt(getComputedStyle(rightPanel).minWidth) || 240;
+                        var newL = Math.max(minL, Math.min(startLeftW + diff, cw * 0.5));
+                        var newR = Math.max(minR, Math.min(startRightW - diff, cw * 0.5));
+                        leftPanel.style.width = newL + 'px';
+                        rightPanel.style.width = newR + 'px';
+                        EventBus.emit('tcm:panel-resized', { leftWidth: newL, rightWidth: newR });
+                    }
+
+                    function onUp() {
+                        handle.classList.remove('active');
+                        document.body.style.cursor = '';
+                        document.body.style.userSelect = '';
+                        document.removeEventListener('mousemove', onMove);
+                        document.removeEventListener('mouseup', onUp);
+                    }
+
+                    document.addEventListener('mousemove', onMove);
+                    document.addEventListener('mouseup', onUp);
+                });
+            }
+
+            createResizer($('#resizeHandleLeft'), $('#panelLeft'), $('#panelCenter'));
+            createResizer($('#resizeHandleRight'), $('#panelCenter'), $('#panelRight'));
+        }
+
+        // ============================================================
+        // Tab Switching (Center Panel)
+        // ============================================================
+        // ============================================================
+        // Hash-based Tab Switching
+        // ============================================================
+        function switchTabById(tabId) {
+            var tab = document.querySelector('[data-tab="' + tabId + '"]');
+            if (tab) {
+                $$('.tab-item').forEach(function (t) { t.classList.remove('active'); });
+                $$('.tab-content').forEach(function (c) { c.classList.remove('active'); });
+                tab.classList.add('active');
+                tab.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+                var contentId = 'tab' + tabId.charAt(0).toUpperCase() + tabId.slice(1);
+                var content = document.getElementById(contentId);
+                if (content) content.classList.add('active');
+                EventBus.emit('tcm:tab-changed', tabId);
+
+                if (tabId === 'meridianClock') {
+                    if (window._meridianClock) {
+                        setTimeout(function () { window._meridianClock && window._meridianClock.refresh(); }, 300);
+                    } else if (window.TCM_MeridianClock) {
+                        try {
+                            window._meridianClock = new TCM_MeridianClock('#meridian-clock-container');
+                            console.log('[App] Meridian clock initialized on tab switch');
+                        } catch(e) { console.warn('[App] Meridian clock init error:', e); }
+                    }
+                }
+                if (tabId === 'wuYunLiuQi' && window.WuYunLiuQi) {
+                    if (!window._wuyunInitialized) {
+                        window._wuyunInitialized = true;
+                        setTimeout(function () {
+                            var container = document.getElementById('wuyun-liuqi-container');
+                            if (container) WuYunLiuQi.render(container);
+                            console.log('[App] WuYunLiuQi initialized on tab switch');
+                        }, 100);
+                    } else {
+                        // 已初始化，触发刷新
+                        setTimeout(function () {
+                            var container = document.getElementById('wuyun-liuqi-container');
+                            if (container && WuYunLiuQi.refresh) WuYunLiuQi.refresh();
+                        }, 100);
+                    }
+                }
+                if (tabId === 'jingFang' && window.JingFang && !window._jingfangInitialized) {
+                    window._jingfangInitialized = true;
+                    setTimeout(function () {
+                        var container = document.getElementById('jingfang-container');
+                        if (container) JingFang.render(container);
+                    }, 100);
+                }
+                if (tabId === 'benCao' && window.ShenNongBenCao && !window._bencaoInitialized) {
+                    window._bencaoInitialized = true;
+                    setTimeout(function () {
+                        var container = document.getElementById('bencao-container');
+                        if (container) ShenNongBenCao.render(container);
+                    }, 100);
+                }
+                if (tabId === 'zhenJiu' && window.ZhenJiu && !window._zhenjiuInitialized) {
+                    window._zhenjiuInitialized = true;
+                    setTimeout(function () {
+                        var container = document.getElementById('zhenjiu-container');
+                        if (container) ZhenJiu.render(container);
+                    }, 100);
+                }
+                if (tabId === 'videos' && window.TCM_Videos && !window._videosInitialized) {
+                    window._videosInitialized = true;
+                    setTimeout(function () {
+                        var container = document.getElementById('videos-container');
+                        if (container) TCM_Videos.render(container);
+                    }, 100);
+                }
+                if (tabId === 'tianJi' && window.TianJi && !window._tianjiInitialized) {
+                    window._tianjiInitialized = true;
+                    setTimeout(function () {
+                        var container = document.getElementById('tianji-container');
+                        if (container) TianJi.render(container);
+                    }, 100);
+                }
+                if (tabId === 'renJi' && window.RenJi && !window._renjiInitialized) {
+                    window._renjiInitialized = true;
+                    setTimeout(function () {
+                        var container = document.getElementById('renji-container');
+                        if (container) RenJi.render(container);
+                    }, 100);
+                }
+                if (tabId === 'knowledgeGraph') {
+                    if (window._kgDeferred && window.TCM_KnowledgeGraph) {
+                        window._kgDeferred = false;
+                        try {
+                            var kgData = window._appData ? window._appData.knowledgeGraph : null;
+                            TCM_KnowledgeGraph.init('#graph-container', { data: kgData });
+                            console.log('[App] Knowledge graph initialized on tab switch', kgData ? '(with preloaded data)' : '(will fetch data)');
+                            var btnReset = document.getElementById('btnGraphReset');
+                            var btnFilter = document.getElementById('btnGraphFilter');
+                            if (btnReset) btnReset.addEventListener('click', function() { TCM_KnowledgeGraph.resetView(); });
+                            if (btnFilter) btnFilter.addEventListener('click', function() { TCM_KnowledgeGraph.switchMode(TCM_KnowledgeGraph.getMode && TCM_KnowledgeGraph.getMode() === 'neural' ? 'mindmap' : 'neural'); });
+                        } catch(e) { console.warn('[App] Knowledge graph init error:', e); }
+                    } else if (!window._kgDeferred && window.TCM_KnowledgeGraph && typeof TCM_KnowledgeGraph.refresh === 'function') {
+                        // 已初始化，触发刷新
+                        setTimeout(function() { try { TCM_KnowledgeGraph.refresh(); } catch(e) {} }, 300);
+                    }
+                }
+            }
+        }
+
+        // Check hash on load and listen for changes
+        var HASH_TAB_MAP = {
+            '3D人体模型': 'model3d', '知识图谱': 'knowledgeGraph',
+            '子午流注': 'meridianClock', '五运六气': 'wuYunLiuQi',
+            '经方库': 'jingFang', '神农本草经': 'benCao',
+            '针灸库': 'zhenJiu', '教学视频': 'videos',
+            '天纪': 'tianJi', '人纪': 'renJi'
+        };
+        function resolveTabId(input) {
+            return HASH_TAB_MAP[input] || input;
+        }
+        function initHashTabs() {
+            var hash = location.hash.replace('#', '');
+            if (hash) {
+                var tabId = resolveTabId(hash);
+                setTimeout(function () { switchTabById(tabId); }, 500);
+            }
+            window.addEventListener('hashchange', function () {
+                var h = location.hash.replace('#', '');
+                if (h) switchTabById(resolveTabId(h));
+            });
+        }
+
+        function initTabs() {
+            $$('.tab-item').forEach(function (tab) {
+                tab.addEventListener('click', function () {
+                    var tabId = tab.getAttribute('data-tab');
+                    switchTabById(tabId);
+                    history.replaceState(null, '', '#' + tabId);
+                });
+            });
+            // 标签栏：鼠标悬停时滚轮变横向滑动
+            var tabBar = document.querySelector('.tab-bar');
+            if (tabBar) {
+                tabBar.addEventListener('wheel', function (e) {
+                    e.preventDefault();
+                    tabBar.scrollLeft += e.deltaY;
+                }, { passive: false });
+            }
+            initHashTabs();
+        }
+
+        // ============================================================
+        // Data Loading (Parallel Load 5 JSON Files)
+        // ============================================================
+        function loadAllData() {
+            var files = [
+                { key: 'acupoints', path: 'data/acupoints_database.json' },
+                { key: 'formulas', path: 'data/formulas_database.json' },
+                { key: 'herbs', path: 'data/herbs_database.json' },
+                { key: 'knowledgeGraph', path: 'data/knowledge_graph.json' },
+                { key: 'syndromeLogic', path: 'data/syndrome_logic.json' }
+            ];
+
+            return Promise.allSettled(
+                files.map(function (f) {
+                    return fetch(f.path).then(function (r) { return r.json(); });
+                })
+            ).then(function (results) {
+                var data = {};
+                results.forEach(function (result, i) {
+                    if (result.status === 'fulfilled') {
+                        data[files[i].key] = result.value;
+                    } else {
+                        console.error('Failed to load ' + files[i].path + ':', result.reason);
+                    }
+                });
+                EventBus.emit('tcm:data-loaded', data);
+                showToast('数据加载完成', 'success');
+                return data;
+            }).catch(function (err) {
+                console.error('Data loading error:', err);
+                showToast('数据加载出错', 'error');
+                return {};
+            });
+        }
+
+        // ============================================================
+        // Global Search (Cross All Data Types)
+        // ============================================================
+        function initGlobalSearch() {
+            var input = $('#globalSearch');
+            var resultsContainer = $('#searchResults');
+            var timeout;
+
+            input.addEventListener('input', function () {
+                clearTimeout(timeout);
+                timeout = setTimeout(function () {
+                    var q = input.value.trim();
+                    if (q.length < 1) {
+                        resultsContainer.classList.remove('active');
+                        return;
+                    }
+                    performSearch(q);
+                }, 200);
+            });
+
+            input.addEventListener('focus', function () {
+                if (input.value.trim().length >= 1) resultsContainer.classList.add('active');
+            });
+
+            document.addEventListener('click', function (e) {
+                if (!e.target.closest('.navbar-search')) resultsContainer.classList.remove('active');
+            });
+        }
+
+        function performSearch(query) {
+            var results = [];
+            var q = query.toLowerCase();
+
+            // Search acupoints
+            if (window._appData && window._appData.acupoints) {
+                var acupoints = window._appData.acupoints.acupoints || [];
+                var meridianCodes = (window._appData.acupoints.metadata || {}).meridian_codes || {};
+                acupoints.forEach(function (p) {
+                    if (p.name.indexOf(query) !== -1 || (p.code && p.code.toLowerCase().indexOf(q) !== -1)) {
+                        results.push({
+                            type: '穴位', typeClass: 'tag-purple',
+                            name: p.name + ' (' + p.code + ')',
+                            desc: meridianCodes[p.meridian] || '',
+                            data: p, action: 'acupoint'
+                        });
+                    }
+                });
+            }
+
+            // Search formulas
+            if (window._appData && window._appData.formulas) {
+                window._appData.formulas.forEach(function (f) {
+                    if (f.name.indexOf(query) !== -1 || (f.source && f.source.indexOf(query) !== -1)) {
+                        results.push({
+                            type: '方剂', typeClass: 'tag-green',
+                            name: f.name, desc: f.source || '',
+                            data: f, action: 'formula'
+                        });
+                    }
+                });
+            }
+
+            // Search herbs
+            if (window._appData && window._appData.herbs) {
+                var herbs = window._appData.herbs.herbs_database || window._appData.herbs;
+                herbs.forEach(function (h) {
+                    if (h.name.indexOf(query) !== -1 || (h.pinyin && h.pinyin.indexOf(q) !== -1)) {
+                        results.push({
+                            type: '中药', typeClass: 'tag-blue',
+                            name: h.name, desc: h.category || '',
+                            data: h, action: 'herb'
+                        });
+                    }
+                });
+            }
+
+            // Search knowledge graph nodes
+            if (window._appData && window._appData.knowledgeGraph) {
+                var nodes = window._appData.knowledgeGraph.nodes || [];
+                var typeMap = {
+                    symptom: { l: '症状', c: 'tag-red' },
+                    syndrome: { l: '证候', c: 'tag-gold' },
+                    formula: { l: '方剂', c: 'tag-green' },
+                    herb: { l: '中药', c: 'tag-blue' },
+                    acupoint: { l: '穴位', c: 'tag-purple' },
+                    meridian: { l: '经络', c: 'tag-orange' },
+                    organ: { l: '脏腑', c: 'tag-cyan' }
+                };
+                nodes.forEach(function (n) {
+                    if (n.name.indexOf(query) !== -1) {
+                        var t = typeMap[n.type] || { l: n.type, c: 'tag-gold' };
+                        results.push({
+                            type: t.l, typeClass: t.c,
+                            name: n.name, desc: n.description || '',
+                            data: n, action: 'graph_node'
+                        });
+                    }
+                });
+            }
+
+            // Search syndromes
+            if (window._appData && window._appData.syndromeLogic) {
+                var syndromes = window._appData.syndromeLogic.six_meridian_syndromes || [];
+                syndromes.forEach(function (s) {
+                    if (s.name.indexOf(query) !== -1 || (s.english_name && s.english_name.toLowerCase().indexOf(q) !== -1)) {
+                        results.push({
+                            type: '证候', typeClass: 'tag-gold',
+                            name: s.name, desc: s.english_name || '',
+                            data: s, action: 'syndrome'
+                        });
+                    }
+                });
+            }
+
+            // Search patients (via TCM_Patients module)
+            if (window.TCM_Patients && typeof TCM_Patients.searchPatients === 'function') {
+                var patientResults = TCM_Patients.searchPatients(query);
+                patientResults.forEach(function (p) {
+                    results.push({
+                        type: '患者', typeClass: 'tag-cyan',
+                        name: p.name, desc: (p.gender || '--') + ', ' + (p.age || '--') + '岁',
+                        data: p, action: 'patient'
+                    });
+                });
+            }
+
+            displaySearchResults(results.slice(0, 20));
+        }
+
+        function displaySearchResults(results) {
+            var container = $('#searchResults');
+            if (results.length === 0) {
+                container.innerHTML = '<div style="padding:16px;text-align:center;color:var(--text-muted);font-size:13px;">未找到相关结果</div>';
+                container.classList.add('active');
+                return;
+            }
+
+            container.innerHTML = results.map(function (r) {
+                return '<div class="search-result-item" data-action="' + r.action + '">' +
+                    '<span class="result-type tag ' + r.typeClass + '">' + r.type + '</span>' +
+                    '<span class="result-name">' + r.name + '</span>' +
+                    '<span class="result-desc">' + r.desc + '</span>' +
+                    '</div>';
+            }).join('');
+
+            container.querySelectorAll('.search-result-item').forEach(function (item, idx) {
+                item.addEventListener('click', function () {
+                    var action = item.getAttribute('data-action');
+                    var data = results[idx].data;
+
+                    if (action === 'acupoint') {
+                        EventBus.emit('tcm:acupoint-clicked', data);
+                    } else if (action === 'formula') {
+                        EventBus.emit('tcm:formula-clicked', data);
+                    } else if (action === 'herb') {
+                        EventBus.emit('tcm:herb-clicked', data);
+                    } else if (action === 'graph_node') {
+                        EventBus.emit('tcm:graph-node-clicked', data);
+                    } else if (action === 'syndrome') {
+                        EventBus.emit('tcm:syndrome-clicked', data);
+                    } else if (action === 'patient') {
+                        EventBus.emit('tcm:patient-selected', data);
+                    }
+
+                    container.classList.remove('active');
+                    $('#globalSearch').value = '';
+                });
+            });
+
+            container.classList.add('active');
+        }
+
+        // ============================================================
+        // Cross-Module Links (Core!)
+        // ============================================================
+        function setupCrossModuleLinks() {
+            // Inquiry -> Diagnosis -> 3D Model
+            EventBus.on('tcm:diagnosis-result', function (result) {
+                if (window.TCM_3D && typeof TCM_3D.showDiagnosisResult === 'function') {
+                    TCM_3D.showDiagnosisResult(result);
+                }
+                if (window.TCM_KnowledgeGraph && typeof TCM_KnowledgeGraph.showDiagnosisResult === 'function') {
+                    TCM_KnowledgeGraph.showDiagnosisResult(result);
+                }
+            });
+
+            // Inquiry -> Diagnosis -> Formula Recommendations
+            EventBus.on('tcm:diagnosis-result', function (result) {
+                if (window.TCM_Diagnosis && typeof TCM_Diagnosis.showRecommendedFormulas === 'function') {
+                    TCM_Diagnosis.showRecommendedFormulas(result);
+                }
+            });
+
+            // Herb clicked -> Meridian highlight on 3D
+            EventBus.on('tcm:herb-clicked', function (herbData) {
+                if (window.TCM_3D && typeof TCM_3D.highlightMeridian === 'function' && herbData.meridians) {
+                    TCM_3D.highlightMeridian(herbData.meridians);
+                }
+            });
+
+            // Acupoint clicked -> Knowledge graph focus
+            EventBus.on('tcm:acupoint-clicked', function (acupointData) {
+                if (window.TCM_KnowledgeGraph && typeof TCM_KnowledgeGraph.focusNode === 'function') {
+                    TCM_KnowledgeGraph.focusNode(acupointData.id);
+                }
+            });
+
+            // Knowledge graph node clicked -> 3D locate
+            EventBus.on('tcm:graph-node-clicked', function (nodeData) {
+                if (window.TCM_3D) {
+                    if (nodeData.type === 'acupoint' && typeof TCM_3D.highlightAcupoint === 'function') {
+                        TCM_3D.highlightAcupoint(nodeData.id);
+                    }
+                    if (nodeData.type === 'meridian' && typeof TCM_3D.highlightMeridian === 'function') {
+                        TCM_3D.highlightMeridian(nodeData.code);
+                    }
+                }
+            });
+
+            // Global search -> All modules
+            EventBus.on('tcm:global-search', function (query) {
+                if (window.TCM_3D && typeof TCM_3D.searchAcupoint === 'function') {
+                    TCM_3D.searchAcupoint(query);
+                }
+                if (window.TCM_KnowledgeGraph && typeof TCM_KnowledgeGraph.searchNodes === 'function') {
+                    TCM_KnowledgeGraph.searchNodes(query);
+                }
+            });
+
+            // Patient record loaded -> Restore full system state
+            EventBus.on('tcm:load-diagnosis', function (record) {
+                if (window.TCM_Diagnosis && typeof TCM_Diagnosis.loadDiagnosis === 'function') {
+                    TCM_Diagnosis.loadDiagnosis(record);
+                }
+                if (window.TCM_3D && typeof TCM_3D.showDiagnosisResult === 'function' && record.diagnosis) {
+                    TCM_3D.showDiagnosisResult(record.diagnosis);
+                }
+                if (window.TCM_KnowledgeGraph && typeof TCM_KnowledgeGraph.showDiagnosisResult === 'function' && record.diagnosis) {
+                    TCM_KnowledgeGraph.showDiagnosisResult(record.diagnosis);
+                }
+            });
+
+            // Save record -> Patient module
+            EventBus.on('tcm:save-record', function (record) {
+                // 优先从 record 中获取 patientId，其次使用全局变量
+                var patientId = (record && record.patientId) || window._currentPatientId || null;
+                if (window.TCM_Patients && typeof TCM_Patients.addRecord === 'function') {
+                    TCM_Patients.addRecord(patientId, record);
+                }
+            });
+
+            // 辨证完成 -> 自动保存就诊记录到当前患者
+            EventBus.on('tcm:diagnosis-result', function (data) {
+                var patientId = window._currentPatientId || null;
+                if (!patientId) return; // 没有选中患者则不自动保存
+                if (!data || !data.result) return;
+                var r = data.result;
+                if (window.TCM_Patients && typeof TCM_Patients.addRecord === 'function') {
+                    TCM_Patients.addRecord(patientId, {
+                        symptoms: r.symptoms || {},
+                        tongue: r.tongue || {},
+                        pulse: r.pulse || {},
+                        diagnosis: r.primarySyndrome || {},
+                        prescription: r.recommendedFormulas && r.recommendedFormulas[0] || {},
+                        acupoints: r.recommendedAcupoints || [],
+                        notes: '辨证结果：' + (r.primarySyndrome ? r.primarySyndrome.name : '未明确')
+                    });
+                }
+            });
+
+            // 患者管理按钮绑定
+            var btnNewPatient = document.getElementById('btnNewPatient');
+            var btnPatientList = document.getElementById('btnPatientList');
+            if (btnNewPatient) {
+                btnNewPatient.addEventListener('click', function () {
+                    if (window.TCM_Patients) {
+                        // 直接打开新建患者表单（patientId传null即为新建模式）
+                        if (typeof TCM_Patients.showPatientForm === 'function') {
+                            TCM_Patients.showPatientForm(null);
+                        } else if (typeof TCM_Patients.showPatientList === 'function') {
+                            TCM_Patients.showPatientList();
+                        }
+                    }
+                });
+            }
+            if (btnPatientList) {
+                btnPatientList.addEventListener('click', function () {
+                    if (window.TCM_Patients && typeof TCM_Patients.showPatientList === 'function') {
+                        TCM_Patients.showPatientList();
+                    }
+                });
+            }
+
+            // 选中患者 -> 设置全局当前患者ID
+            document.addEventListener('tcm:patient-selected', function (e) {
+                if (e.detail && e.detail.patientId) {
+                    window._currentPatientId = e.detail.patientId;
+                    console.log('[App] 当前患者已设置:', e.detail.patientId);
+                }
+            });
+        }
+
+        // ============================================================
+        // App Initialization
+        // ============================================================
+        async function initApp() {
+            console.log('倪海厦中医辨证问诊针灸系统 - 初始化中...');
+
+            // 1. Initialize UI components first
+            initTheme();
+            initPanelCollapse();
+            initResizablePanels();
+            initTabs();
+            initGlobalSearch();
+
+            // 2. Load all data in parallel
+            var data = await loadAllData();
+            window._appData = data;
+
+            // 3. Initialize each module with their respective containers and data
+            try {
+                if (window.TCM_3D && typeof TCM_3D.init === 'function') {
+                    await TCM_3D.init('#model-3d-container').catch(function(e) {
+                        console.warn('[App] 3D WebGL failed, switching to 2D:', e.message);
+                        if (window.TCM_3D.hideLoading) TCM_3D.hideLoading();
+                        // 启动2D Canvas模式
+                        if (window.TCM_3D_2D && typeof TCM_3D_2D.init === 'function') {
+                            TCM_3D_2D.init('#model-3d-container').catch(function(e2) {
+                                console.error('[App] 2D fallback failed:', e2);
+                            });
+                        }
+                    });
+                }
+            } catch(e) {
+                console.warn('[App] 3D module error:', e);
+                if (window.TCM_3D.hideLoading) TCM_3D.hideLoading();
+                if (window.TCM_3D_2D && typeof TCM_3D_2D.init === 'function') {
+                    TCM_3D_2D.init('#model-3d-container').catch(function(e2) {
+                        console.error('[App] 2D fallback failed:', e2);
+                    });
+                }
+            }
+
+            try {
+                if (window.TCM_KnowledgeGraph && typeof TCM_KnowledgeGraph.init === 'function') {
+                    var kgTab = document.querySelector('[data-tab="knowledgeGraph"]');
+                    var kgContent = document.getElementById('tabKnowledgeGraph');
+                    var wasActive = kgTab && kgTab.classList.contains('active') && kgContent && kgContent.classList.contains('active');
+                    if (wasActive) {
+                        var kgData = data ? data.knowledgeGraph : null;
+                        TCM_KnowledgeGraph.init('#graph-container', { data: kgData });
+                        console.log('[App] Knowledge graph initialized (tab active)');
+                        var btnReset = document.getElementById('btnGraphReset');
+                        var btnFilter = document.getElementById('btnGraphFilter');
+                        if (btnReset) btnReset.addEventListener('click', function() { TCM_KnowledgeGraph.resetView(); });
+                        if (btnFilter) btnFilter.addEventListener('click', function() { TCM_KnowledgeGraph.switchMode(TCM_KnowledgeGraph.getMode && TCM_KnowledgeGraph.getMode() === 'neural' ? 'mindmap' : 'neural'); });
+                        window._kgDeferred = false;
+                    } else {
+                        window._kgDeferred = true;
+                        console.log('[App] Knowledge graph deferred (user on different tab)');
+                    }
+                } else {
+                    window._kgDeferred = true;
+                    console.log('[App] Knowledge graph deferred (module not loaded yet)');
+                }
+            } catch(e) { console.warn('[App] Knowledge graph module error:', e); }
+
+            // 子午流注时钟初始化
+            try {
+                if (window.TCM_MeridianClock) {
+                    window._meridianClock = new TCM_MeridianClock('#meridian-clock-container');
+                    console.log('[App] Meridian clock initialized');
+                } else {
+                    console.warn('[App] TCM_MeridianClock module not loaded');
+                }
+            } catch(e) { console.warn('[App] Meridian clock module error:', e); }
+
+            // 五运六气初始化（如果标签已激活）
+            try {
+                if (window.WuYunLiuQi && !window._wuyunInitialized) {
+                    var wylqTab = document.querySelector('[data-tab="wuYunLiuQi"]');
+                    var wylqContent = document.getElementById('tabWuYunLiuQi');
+                    if (wylqTab && wylqTab.classList.contains('active') && wylqContent && wylqContent.classList.contains('active')) {
+                        window._wuyunInitialized = true;
+                        var wylqContainer = document.getElementById('wuyun-liuqi-container');
+                        if (wylqContainer) WuYunLiuQi.render(wylqContainer);
+                        console.log('[App] WuYunLiuQi initialized (tab active)');
+                    }
+                }
+            } catch(e) { console.warn('[App] WuYunLiuQi module error:', e); }
+
+            try {
+                if (window.TCM_Diagnosis && typeof TCM_Diagnosis.init === 'function') {
+                    // TCM_Diagnosis fills both left form and right result panels
+                    await TCM_Diagnosis.init({ container: '#diagnosis-form-container', resultContainer: '#result-panel', data: data });
+                }
+            } catch(e) { console.warn('[App] Diagnosis module error:', e); }
+
+            try {
+                if (window.TCM_Patients && typeof TCM_Patients.init === 'function') {
+                    TCM_Patients.init();
+                }
+            } catch(e) { console.warn('[App] Patients module error:', e); }
+
+            // 4. Initialize active tab modules
+            // If benCao tab is active by default, render it now
+            try {
+                var benCaoTab = document.querySelector('[data-tab="benCao"]');
+                if (benCaoTab && benCaoTab.classList.contains('active') && window.ShenNongBenCao && !window._bencaoInitialized) {
+                    window._bencaoInitialized = true;
+                    var benCaoContainer = document.getElementById('bencao-container');
+                    if (benCaoContainer) ShenNongBenCao.render(benCaoContainer);
+                    console.log('[App] BenCao initialized on load (active tab)');
+                }
+            } catch(e) { console.warn('[App] BenCao module error:', e); }
+
+            // If zhenJiu tab is active by default, render it now
+            try {
+                var zhenJiuTab = document.querySelector('[data-tab="zhenJiu"]');
+                if (zhenJiuTab && zhenJiuTab.classList.contains('active') && window.ZhenJiu && !window._zhenjiuInitialized) {
+                    window._zhenjiuInitialized = true;
+                    var zhenJiuContainer = document.getElementById('zhenjiu-container');
+                    if (zhenJiuContainer) ZhenJiu.render(zhenJiuContainer);
+                    console.log('[App] ZhenJiu initialized on load (active tab)');
+                }
+            } catch(e) { console.warn('[App] ZhenJiu module error:', e); }
+
+            // 5. Setup cross-module event links
+            setupCrossModuleLinks();
+
+            EventBus.emit('tcm:app-initialized');
+            console.log('系统初始化完成');
+
+            // 延迟执行hash标签切换，确保所有模块已初始化
+            setTimeout(function () {
+                var hash = location.hash.replace('#', '');
+                if (hash) {
+                    var tabId = resolveTabId(hash);
+                    switchTabById(tabId);
+                }
+            }, 100);
+        }
+
+        // ============================================================
+        // Bootstrap
+        // ============================================================
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initApp);
+        } else {
+            initApp();
+        }
+    })();
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,33 @@
+{
+  "name": "倪海厦中医辨证问诊针灸系统",
+  "description": "TCM diagnostic and acupuncture system with 3D human body model",
+  "files": {
+    "index.html": "Main entry point",
+    "models/human.obj": "3D human body model (Blender 4.4.0)",
+    "models/human.mtl": "Material file",
+    "js/module-3d.js": "Three.js WebGL 3D system with meridians and acupoints",
+    "js/module-3d-2d-fallback.js": "WebGL fallback viewer",
+    "js/module-tianji.js": "Main TCM module",
+    "js/module-bencao.js": "Herb module",
+    "js/module-zhenjiu.js": "Acupuncture module",
+    "js/module-diagnosis.js": "Diagnosis module",
+    "js/module-jingfang.js": "Prescription module",
+    "js/module-knowledge-graph.js": "Knowledge graph module",
+    "js/module-meridian-clock.js": "Meridian clock module",
+    "js/module-patients.js": "Patient management",
+    "js/module-renji.js": "Renji module",
+    "js/module-tcm-simulation.js": "TCM simulation",
+    "js/module-videos.js": "Video module",
+    "js/module-wuyun-liuqi.js": "Five elements module",
+    "libs/three.min.js": "Three.js library",
+    "libs/OBJLoader.js": "OBJ loader",
+    "libs/OrbitControls.js": "Orbit controls",
+    "data/acupoints_database.json": "571 acupoints",
+    "data/formulas_database.json": "Formulas",
+    "data/herbs_database.json": "Herbs",
+    "data/knowledge_graph.json": "Knowledge graph",
+    "data/syndrome_logic.json": "Syndrome logic"
+  },
+  "setup_instructions": "1. Unzip tcm-code.zip 2. Open index.html in browser with GPU/WebGL support 3. The 3D model requires WebGL - ensure browser has GPU access",
+  "note": "images/ folder (165MB of herb/acupuncture images) is excluded from this zip. Download separately if needed."
+}

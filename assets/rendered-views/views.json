@@ -1,0 +1,184 @@
+[
+  {
+    "name": "front",
+    "label": "0\u00b0",
+    "angleY": 0.0,
+    "angleX": 0.0,
+    "file": "front.png"
+  },
+  {
+    "name": "angle_1",
+    "label": "15\u00b0",
+    "angleY": 0.2617993877991494,
+    "angleX": 0.0,
+    "file": "angle_1.png"
+  },
+  {
+    "name": "angle_2",
+    "label": "30\u00b0",
+    "angleY": 0.5235987755982988,
+    "angleX": 0.0,
+    "file": "angle_2.png"
+  },
+  {
+    "name": "angle_3",
+    "label": "45\u00b0",
+    "angleY": 0.7853981633974483,
+    "angleX": 0.0,
+    "file": "angle_3.png"
+  },
+  {
+    "name": "angle_4",
+    "label": "60\u00b0",
+    "angleY": 1.0471975511965976,
+    "angleX": 0.0,
+    "file": "angle_4.png"
+  },
+  {
+    "name": "angle_5",
+    "label": "75\u00b0",
+    "angleY": 1.308996938995747,
+    "angleX": 0.0,
+    "file": "angle_5.png"
+  },
+  {
+    "name": "left",
+    "label": "90\u00b0",
+    "angleY": 1.5707963267948966,
+    "angleX": 0.0,
+    "file": "left.png"
+  },
+  {
+    "name": "angle_7",
+    "label": "105\u00b0",
+    "angleY": 1.832595714594046,
+    "angleX": 0.0,
+    "file": "angle_7.png"
+  },
+  {
+    "name": "angle_8",
+    "label": "120\u00b0",
+    "angleY": 2.0943951023931953,
+    "angleX": 0.0,
+    "file": "angle_8.png"
+  },
+  {
+    "name": "angle_9",
+    "label": "135\u00b0",
+    "angleY": 2.356194490192345,
+    "angleX": 0.0,
+    "file": "angle_9.png"
+  },
+  {
+    "name": "angle_10",
+    "label": "150\u00b0",
+    "angleY": 2.617993877991494,
+    "angleX": 0.0,
+    "file": "angle_10.png"
+  },
+  {
+    "name": "angle_11",
+    "label": "165\u00b0",
+    "angleY": 2.8797932657906435,
+    "angleX": 0.0,
+    "file": "angle_11.png"
+  },
+  {
+    "name": "back",
+    "label": "180\u00b0",
+    "angleY": 3.141592653589793,
+    "angleX": 0.0,
+    "file": "back.png"
+  },
+  {
+    "name": "angle_13",
+    "label": "195\u00b0",
+    "angleY": 3.4033920413889422,
+    "angleX": 0.0,
+    "file": "angle_13.png"
+  },
+  {
+    "name": "angle_14",
+    "label": "210\u00b0",
+    "angleY": 3.665191429188092,
+    "angleX": 0.0,
+    "file": "angle_14.png"
+  },
+  {
+    "name": "angle_15",
+    "label": "225\u00b0",
+    "angleY": 3.926990816987241,
+    "angleX": 0.0,
+    "file": "angle_15.png"
+  },
+  {
+    "name": "angle_16",
+    "label": "240\u00b0",
+    "angleY": 4.1887902047863905,
+    "angleX": 0.0,
+    "file": "angle_16.png"
+  },
+  {
+    "name": "angle_17",
+    "label": "255\u00b0",
+    "angleY": 4.45058959258554,
+    "angleX": 0.0,
+    "file": "angle_17.png"
+  },
+  {
+    "name": "right",
+    "label": "270\u00b0",
+    "angleY": 4.71238898038469,
+    "angleX": 0.0,
+    "file": "right.png"
+  },
+  {
+    "name": "angle_19",
+    "label": "285\u00b0",
+    "angleY": 4.974188368183839,
+    "angleX": 0.0,
+    "file": "angle_19.png"
+  },
+  {
+    "name": "angle_20",
+    "label": "300\u00b0",
+    "angleY": 5.235987755982988,
+    "angleX": 0.0,
+    "file": "angle_20.png"
+  },
+  {
+    "name": "angle_21",
+    "label": "315\u00b0",
+    "angleY": 5.497787143782138,
+    "angleX": 0.0,
+    "file": "angle_21.png"
+  },
+  {
+    "name": "angle_22",
+    "label": "330\u00b0",
+    "angleY": 5.759586531581287,
+    "angleX": 0.0,
+    "file": "angle_22.png"
+  },
+  {
+    "name": "angle_23",
+    "label": "345\u00b0",
+    "angleY": 6.021385919380436,
+    "angleX": 0.0,
+    "file": "angle_23.png"
+  },
+  {
+    "name": "top",
+    "label": "\u4fef\u89c6",
+    "angleY": 0.0,
+    "angleX": -0.4,
+    "file": "top.png"
+  },
+  {
+    "name": "bottom",
+    "label": "\u4ef0\u89c6",
+    "angleY": 0.0,
+    "angleX": 0.3,
+    "file": "bottom.png"
+  }
+]
